@@ -3,7 +3,10 @@
 Lean 4 proofs of theorems from biology, control, information theory, physics and learning.
 Everything compiles against Mathlib v4.34.1 without `sorry` and uses only Lean's three standard axioms.
 
-## Main result: the maximum number of peaks in NK fitness landscapes
+Two of them were open conjectures, as far as we could find: a bound on the number of peaks in NK fitness
+landscapes, and an inequality on which a threshold for group testing depends.
+
+## The maximum number of peaks in NK fitness landscapes
 
 [`NKLandscape.lean`](AppliedTheorems/NKLandscape.lean)
 
@@ -22,7 +25,8 @@ This was a conjecture. As far as we could find, it had not been proved before:
 - Schmiegelt and Krug (2014, [arXiv:1306.1938](https://arxiv.org/abs/1306.1938)) suggested it for the growth
   rate as `N → ∞`. Hwang, Schmiegelt, Ferretti and Krug (2018,
   [arXiv:1708.06556](https://arxiv.org/abs/1708.06556)) listed it as a question for future work.
-- Schmiegelt's [dissertation](https://kups.ub.uni-koeln.de/64747/) says: "I am not aware of any proof of this."
+- Schmiegelt's [dissertation](https://kups.ub.uni-koeln.de/64747/) says that blocks seem to be asymptotically
+  optimal among uniform and regular structures, and: "I am not aware of any proof of this."
 - Krug and Oros (2024, [arXiv:2311.17432](https://arxiv.org/abs/2311.17432)) state it for finite `N`: their
   formula (33) "has been conjectured to constitute an upper bound for general interaction structures". With
   `k = K+1` that formula is the bound above.
@@ -37,6 +41,32 @@ generalisation of Hölder's inequality does the rest. The details are at the top
 
 Limits: at most `K+1` genes in every contribution, so structures where only the average size is fixed are
 not covered. "Strict" matters: with a constant law every string is a weak maximum.
+
+## The conjecture of van der Hofstad, Müller and Riddlesden on threshold group testing
+
+[`GroupTesting.lean`](AppliedTheorems/GroupTesting.lean)
+
+Pooled samples are tested to find a few defective items among many. In threshold group testing a pool is
+positive if it contains at least `t` defective items. Van der Hofstad, Müller and Riddlesden (2026,
+[arXiv:2606.11353v3](https://arxiv.org/abs/2606.11353v3)) determined how many tests are needed on the
+constant column design. For `t ≥ 3` their positive result is conditional on an inequality for Poisson
+probabilities, their Conjecture 1.2. They proved it for `t = 2` and checked it numerically up to `t = 1000`.
+
+> Conjecture 1.2 holds for every `t ≥ 2`, every `θ` in `(0, 1)` and every minimiser `r*`.
+
+The theorem is `conjecture_1_2`. `exists_optimal_rate` shows that a minimiser exists, so the statement is not
+empty, and `pProb_lt_rpow_of_mem` is the stronger inequality `p < q^(2-α)` for all `r` in `[t-1, t]`,
+condition (9) of the preprint.
+
+The proof reduces the inequality to a single sign change. For `t ≥ 3` that follows from the log-convexity of
+an expression in a Laguerre polynomial, shown by a comparison argument for a Riccati equation. What remains
+are polynomial inequalities, settled by substitutions after which every coefficient is nonnegative. Lean
+checks these in its kernel. [`scripts/certificates.py`](scripts/certificates.py) recomputes the three main
+ones independently of Lean, in exact integer arithmetic.
+
+Limits: only the conjecture is formalised, not the rest of the preprint. That the threshold is sharp for all
+`t` also rests on the parts of the preprint we have not checked. We found no earlier proof for `t ≥ 3`. If you
+know one, please open an issue.
 
 ## The other files
 
@@ -77,4 +107,5 @@ are welcome.
 lake exe cache get
 lake build
 lake env lean scripts/Axioms.lean
+python3 scripts/certificates.py
 ```

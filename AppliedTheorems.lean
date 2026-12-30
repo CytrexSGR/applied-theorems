@@ -1,6 +1,7 @@
 import AppliedTheorems.BodeEntropy
 import AppliedTheorems.CrossLearning
 import AppliedTheorems.DelayEmbedding
+import AppliedTheorems.GroupTesting
 import AppliedTheorems.HadwigerBoxes
 import AppliedTheorems.HardyObstruction
 import AppliedTheorems.HeavyTailWigner
