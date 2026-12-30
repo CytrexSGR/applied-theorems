@@ -14,6 +14,9 @@ each depend on `K+1` genes. How many local peaks can such a landscape have on av
 > strict local maxima is at most `2^N (K+2)^(-N/(K+1))`. If `K+1` divides `N`, disjoint blocks of `K+1`
 > genes attain this for every atomless law.
 
+The file proves it for any number `a` of alleles per gene and for a separate law for every contribution:
+at most `a^N ((a-1)m+1)^(-N/m)` with `m = K+1`. The statement above is the case `a = 2`.
+
 This was a conjecture. As far as we could find, it had not been proved before:
 
 - Schmiegelt and Krug (2014, [arXiv:1306.1938](https://arxiv.org/abs/1306.1938)) suggested it for the growth
@@ -28,13 +31,12 @@ For adjacent neighbourhoods Limic and Pemantle (2004, [arXiv:math/0308282](https
 had already proved the leading order for large `K`. If you know an earlier proof of the general bound, please
 open an issue.
 
-The proof is short. Condition on the contributions at a fixed string. The `N` events "this mutation lowers
-the fitness" become independent, each contribution enters at most `K+1` of them, and Finner's
+The proof is short. Condition on the contributions at a fixed string. The events "this mutation lowers
+the fitness" become independent, each contribution matters for at most `K+1` genes, and Finner's
 generalisation of Hölder's inequality does the rest. The details are at the top of the file.
 
-Limits: two alleles per gene, one common law for all table entries, and at most `K+1` genes in every
-contribution. Structures where only the average size is fixed are not covered. "Strict" matters: with a
-constant law every string is a weak maximum.
+Limits: at most `K+1` genes in every contribution, so structures where only the average size is fixed are
+not covered. "Strict" matters: with a constant law every string is a weak maximum.
 
 ## The other files
 
