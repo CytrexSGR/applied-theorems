@@ -6,7 +6,8 @@ Everything compiles against Mathlib v4.34.1 without `sorry` and uses only Lean's
 Four files settle conjectures that were open, as far as we could find. Proved: a bound on the number of peaks in NK
 fitness landscapes, an inequality on which a threshold for group testing depends, and the uniqueness of the equilibrium
 in a feedback-gain game. Refuted: a comparison for epidemic mitigation from an AI-written preprint. One file answers part
-of an open problem on linear sketches, and nine carry a theorem of one field into another.
+of an open problem on linear sketches, and nine carry a theorem of one field into another. A readable overview is on
+[infinimind-creations.com](https://infinimind-creations.com/explorations/proofs/).
 
 ## The maximum number of peaks in NK fitness landscapes
 
