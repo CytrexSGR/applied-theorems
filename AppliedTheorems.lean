@@ -24,5 +24,6 @@ import AppliedTheorems.ReplicatorLotkaVolterra
 import AppliedTheorems.SmallWorld
 import AppliedTheorems.SpectrumDivergenceBounds
 import AppliedTheorems.StaircaseLosslessRelease
+import AppliedTheorems.StreamNetworkEdges
 import AppliedTheorems.TurboBeliefPropagation
 import AppliedTheorems.YieldPerRecruitUnimodal

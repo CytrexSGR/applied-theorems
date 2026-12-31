@@ -3,9 +3,10 @@
 Lean 4 proofs of theorems from biology, control, information theory, economics, physics and learning.
 Everything compiles against Mathlib v4.34.1 without `sorry` and uses only Lean's three standard axioms.
 
-Four files settle conjectures that were open, as far as we could find. Proved: a bound on the number of peaks in NK
+Five files settle conjectures that were open, as far as we could find. Proved: a bound on the number of peaks in NK
 fitness landscapes, an inequality on which a threshold for group testing depends, and the uniqueness of the equilibrium
-in a feedback-gain game. Refuted: a comparison for epidemic mitigation from an AI-written preprint. One file answers part
+in a feedback-gain game. Refuted: a comparison for epidemic mitigation from an AI-written preprint. Both: conjectures on
+new links in stream networks, whose fourteen test cases hold while the general wording fails. One file answers part
 of an open problem on linear sketches, and nine carry a theorem of one field into another. A readable overview is on
 [infinimind-creations.com](https://infinimind-creations.com/explorations/proofs/).
 
@@ -70,6 +71,34 @@ ones independently of Lean, in exact integer arithmetic.
 Limits: only the conjecture is formalised, not the rest of the preprint. That the threshold is sharp for all
 `t` also rests on the parts of the preprint we have not checked. We found no earlier proof for `t ≥ 3`. If you
 know one, please open an issue.
+
+## New links in stream networks
+
+[`StreamNetworkEdges.lean`](AppliedTheorems/StreamNetworkEdges.lean)
+
+A population lives in patches along a river system and moves faster downstream than upstream. What happens to the total
+biomass, and to the growth rate of a small population, if two patches of the same level are joined? Nguyen, Tang,
+Veprauskas, Wu and Zhou (2025, [arXiv:2503.13747v1](https://arxiv.org/abs/2503.13747v1)) answered this for three
+patches. For larger networks they stated conjectures in words and fourteen scenarios (their Table 1), each tested on
+1,000 samples.
+
+> All fourteen scenarios hold, G.3 and G.4 for the two networks drawn in their Figure 5. The statements extend to
+> connected networks of any size if the joined patches have the same neighbours. Without that condition the sentence on
+> the growth rate and the sentence on two-way links fail, each already for four patches.
+
+For biomass the joined patches lie on the lowest or on the most upstream level, and upstream the condition is the one the
+authors guessed, `(d/(d+q))^n ≥ 1/2`. The file also shows that scenario G.3 fails if one particular edge is added to the
+drawn network.
+
+Known before: the case of three patches (their Sections 3 and 4), the growth rate for two-way links (their Theorem 5.4),
+and that the growth rate is monotone in the rate of a single one-way transfer (Hadeler and Thieme 2008,
+[doi:10.1007/s00285-008-0185-z](https://doi.org/10.1007/s00285-008-0185-z)). The part on growth rates is a short
+extension of these.
+
+Limits: we worked from version 1. The published version (J. Math. Biol. 92, 47, 2026,
+[doi:10.1007/s00285-026-02366-6](https://doi.org/10.1007/s00285-026-02366-6)) was not available to us in full, so its
+conjectures may be worded differently. For one-way links the biomass statements hold for small rates only, as in the
+paper.
 
 ## Four theorems carried from one field to another
 
