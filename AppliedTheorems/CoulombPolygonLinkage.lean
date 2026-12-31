@@ -177,8 +177,8 @@ lemma cone_pos (hn : 4 ≤ n) {p : ZMod n → ℂ} (hp : Convex' p) {i j : ZMod 
     simp [cr]; ring
   rw [e]; exact this
 
-/-- If `∑ c j (p j - p i) + a (p (i+1) - p i) + b (p (i-1) - p i) = 0` with `c ≥ 0` on the
-non-neighbours, then both edge coefficients are negative. -/
+/-- If `∑ c j (p j - p i) + a (p (i+1) - p i) + b (p (i-1) - p i) = 0` with `c > 0` on the
+non-neighbours and `c = 0` elsewhere, then both edge coefficients are negative. -/
 lemma edge_neg (hn : 4 ≤ n) {p : ZMod n → ℂ} (hp : Convex' p) (i : ZMod n)
     (c : ZMod n → ℝ) (hc : ∀ j, Diag i j → 0 < c j) (hc0 : ∀ j, ¬ Diag i j → c j = 0)
     (a b : ℝ) (h : (∑ j, c j • (p j - p i)) + a • (p (i+1) - p i) + b • (p (i-1) - p i) = 0) :
@@ -1587,8 +1587,9 @@ lemma poly_reg (hn : 4 ≤ n) : poly (τ : ZMod n → ℝ) (fun j => τ j ^ 2) 1
       den]
     unfold τ; rw [← hθ, Real.cos_two_mul']; field_simp
 
-/-- Connelly's positivity theorem for convex polygons with cables on the edges and struts on all
-diagonals. -/
+/-- Connelly's positivity theorem for strictly convex, counterclockwise polygons with cables on the
+edges
+and struts on all diagonals. -/
 theorem connelly (hn : 4 ≤ n) (p : ZMod n → ℂ) (hp : Convex' p) (w : ZMod n → ZMod n → ℝ)
     (hw : Proper p w) (x : ZMod n → ℝ) : 0 ≤ W w x := by
   have : Fact (1 < n) := ⟨by omega⟩
@@ -1951,8 +1952,9 @@ lemma Critical_conj (q : ZMod n → ℝ) (p : ZMod n → ℂ) (h : Critical q p)
   rw [e, E_conj]
 
 /-- **Minimality.** A strictly convex critical configuration of the Coulomb potential with positive
-charges has the smallest potential among all closed polygons with the same edge lengths, in any
-Euclidean space, and only congruent polygons attain the same value. -/
+charges has the smallest potential among all closed polygons with the same edge lengths and without
+collisions of non-neighbouring vertices, in any finite dimensional Euclidean space, and only
+congruent polygons attain the same value. -/
 theorem coulomb_minimum (hn : 4 ≤ n) (p : ZMod n → ℂ) (hp : StrictlyConvex p)
     (q : ZMod n → ℝ) (hq : ∀ i, 0 < q i) (hc : Critical q p) (Q : ZMod n → F)
     (hQ : ∀ i, ‖Q (i+1) - Q i‖ = ‖p (i+1) - p i‖) (hcol : ∀ i j, Diag i j → Q i ≠ Q j) :
@@ -1972,7 +1974,8 @@ lemma diag_ne (hn : 4 ≤ n) {p : ZMod n → ℂ} (hp : StrictlyConvex p) {i j :
   · exact fun e => inj hn hp h.1.symm (congrArg (starRingEnd ℂ) e)
 
 /-- **Uniqueness.** Two strictly convex critical configurations with the same edge lengths are
-congruent: the potential has at most one critical point in the space of convex configurations. -/
+congruent: for fixed positive charges and edge lengths, the potential has at most one critical point
+in the space of strictly convex configurations. -/
 theorem coulomb_unique (hn : 4 ≤ n) (p p' : ZMod n → ℂ) (hp : StrictlyConvex p)
     (hp' : StrictlyConvex p') (q : ZMod n → ℝ) (hq : ∀ i, 0 < q i) (hc : Critical q p)
     (hc' : Critical q p') (hl : ∀ i, ‖p' (i+1) - p' i‖ = ‖p (i+1) - p i‖) :
@@ -2079,7 +2082,8 @@ theorem hypotheses_can_be_met (hn : 4 ≤ n) :
   ⟨Or.inl (reg_convex hn), reg_critical hn,
     fun _ _ h => diag_ne hn (Or.inl (reg_convex hn)) h⟩
 
-/-- A flat vertex of a weakly convex, not collinear polygon is never critical. -/
+/-- A counterclockwise weakly convex polygon with positive charges and distinct non-neighbouring
+vertices is not critical if it has a flat vertex and some vertex off the line of that vertex. -/
 lemma flat_not_critical (hn : 4 ≤ n) (p : ZMod n → ℂ) (q : ZMod n → ℝ) (hq : ∀ i, 0 < q i)
     (hd : ∀ i j, Diag i j → p i ≠ p j)
     (hw : ∀ i j, 0 ≤ cr (p (i+1) - p i) (p j - p i))

@@ -73,7 +73,7 @@ noncomputable def optRule (α0 : S → ℝ) (N : ℕ) (H : List Y) : Bool :=
   decide (∑ x, belief P B α0 H x * g x ≤ ∑ x, belief P B α0 H x * h x +
     ∑ y, val P B g h (N - H.length - 1) (filt P B (belief P B α0 H) y))
 
-/-- That rule (a function of the filtered belief) attains the value. -/
+/-- That rule (a function of the filtered belief and the remaining time) attains the value. -/
 theorem value_attained (α0 : S → ℝ) (N n : ℕ) (H : List Y) (hn : n + H.length = N) :
     ∑ x, belief P B α0 H x * cost P B g h (optRule P B g h α0 N) n H x
       = val P B g h n (belief P B α0 H) := by

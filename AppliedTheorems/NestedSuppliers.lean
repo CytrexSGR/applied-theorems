@@ -22,8 +22,9 @@ and supplier capacities `c`), and `nested`.
   `p j`, nondecreasing in `j` (in particular all equal), every nondecreasing payoff.
 * `weighted_matchingNumber_le` : the common source of the four statements above.
 * `integral_served_le` : general capacities. For a finite measure on capacity vectors that is
-  concentrated on nonnegative vectors and satisfies `RarelyStronger` (for `a < b`, supplier `a`
-  is never more likely than `b` to be the stronger one), and every `φ` that is nondecreasing and
+  concentrated on nonnegative vectors and satisfies `RarelyStronger` (for `a < b`, every event
+  on which `a` is stronger than `b` is at most as likely as the same event with the two capacities
+  exchanged), and every `φ` that is nondecreasing and
   concave on `[0, ∞)`, the integral of `φ (served …)` is smallest for the nested network.
   `integrable_payoff_served` shows that these integrals are genuine, `integral_served_shift_le`
   is the single step (replace a later supplier by an earlier one).
@@ -49,7 +50,8 @@ maximiser is slack gives the cut). Replace supplier `b` by `a < b` in every opti
 `b` but not `a`. Finitely many such shifts give the nested network. For one shift, fix a capacity
 vector `c` with `c b ≤ c a`, let `P, Q` be the values at `c` and at `c` with coordinates `a, b`
 exchanged, and `P', Q'` the values after the shift. Then `Q' ≤ min P Q` (`shift_le`) and
-`P' + Q' ≤ P + Q` (`shift_add_le`, an uncrossing of the two optimal cuts). Concavity of `φ` turns
+`P' + Q' ≤ P + Q` (`shift_add_le`, an uncrossing of the two optimal cuts). Concavity and
+monotonicity of `φ` turn
 this into `φ P' + φ Q' ≤ φ P + φ Q`, and the hypothesis on the law integrates it.
 
 ## Sources
@@ -1274,8 +1276,9 @@ theorem card_le_matchingNumber_le (N : Fin n → Finset (Fin m)) (k t : ℕ) :
 
 /-! ## Random capacities -/
 
-/-- The hypothesis on the law of the capacities: for `a < b`, supplier `a` is never more likely
-than supplier `b` to be the stronger one. -/
+/-- The hypothesis on the law of the capacities: for `a < b`, every event on which
+supplier `a` is stronger than supplier `b` is at most as likely as the same event with the two
+capacities exchanged. -/
 def RarelyStronger (μ : Measure (Fin m → ℝ)) : Prop :=
   ∀ a b : Fin m, a < b → ∀ E : Set (Fin m → ℝ), MeasurableSet E → E ⊆ {c | c b < c a} →
     μ E ≤ μ ((fun c j => c (Equiv.swap a b j)) '' E)

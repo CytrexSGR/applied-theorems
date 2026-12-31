@@ -25,7 +25,8 @@ Frobenius) is not formalised here.
   witness with `g(101/100) < g(1001/1000)` and certified enclosures of both values.
 * `theoremA_reductions`: for `R0 = 1.01` and `Re = 1.001` the relative reduction of the attack
   rate is smaller in the structured population than in the homogeneous one
-  (`ρ_S = 0.898385... < ρ_H = 0.898799...`), and the size of this effect.
+  (`ρ_S < ρ_H`, with `ρ_S` in `[0.898385, 0.898395]` and `ρ_H` in `[0.898795, 0.898805]`), and the
+  size of this effect.
 * `theoremA_threshold`: `g(1+) = 232/737` and `g'(1+) = -18944/59697`, as one-sided limits.
 * `theoremB`: for every `C > 0` there is a three-type structure with `K > 0` and `1 < c1 < c2`
   with `g(c1) / g(c2) > C`.
@@ -51,7 +52,8 @@ The general formula for `g'(1+)`, any statement far from the threshold, and anyt
   polynomials in `c - 1`.
 * Theorem B: two blocks `{1, 2}` and `{3}` coupled with a small weight `γ`. With
   `v = (1, M^3, M^2)` the threshold limit of `g` is at least of order `M ^ (-2)` for every
-  `γ > 0`, while a supersolution of the uncoupled system, which persists for small `γ`, gives
+  `γ` in `(0, 1)`, while a supersolution of the uncoupled system, which persists for small `γ`,
+  gives
   `g(c2)` of order at most `M ^ (-3)` at a suitable `c2 > 1`.
 
 ## Sources
@@ -1001,7 +1003,7 @@ lemma structureB (hM : 0 < M) (h0 : 0 < γ) (h1 : γ < 1) :
   · intro i j
     fin_cases i <;> fin_cases j <;> simp [popB, kerB, vecB, chainB] <;> field_simp
 
-/-- Lower bound at the threshold, for every coupling `γ > 0`. -/
+/-- Lower bound at the threshold, for every coupling `γ` in `(0, 1)`. -/
 lemma lowerB (hM : 1 ≤ M) (h0 : 0 < γ) (h1 : γ < 1) :
     ∀ᶠ d in 𝓝[>] (0 : ℝ),
       1 / (24 * M ^ 2) ≤ gRatio (popB M) (kerB M γ) (1 + d) := by

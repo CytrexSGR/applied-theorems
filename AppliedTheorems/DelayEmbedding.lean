@@ -438,7 +438,7 @@ lemma circle_dim : dimH (circleSet ×ˢ circleSet) < (3 : ℕ) := by
   norm_num
 
 /-- Counterexample without the period condition: rotation by half a turn (delay = half the
-period). Compact attractor, smooth invertible dynamics, small dimension, but NO continuous
+period). Compact invariant set, smooth invertible dynamics, small dimension, but NO continuous
 observable reconstructs the circle, for any number `m` of delays. -/
 theorem no_embedding_at_half_period (x : (Fin 2 → ℝ) → ℝ) (hx : Continuous x)
     (m : ℕ) : ¬ Set.InjOn (delayMap (fun p => -p) x m) circleSet := by

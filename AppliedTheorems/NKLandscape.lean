@@ -334,7 +334,8 @@ lemma lmarginal_ignores {g : (ι → ℝ) → ℝ≥0∞} {i : ι} (hg : Ignores
     · simp [Function.updateFinset, Function.update_of_ne hk]
   rw [this, hg]
 
-/-- Finner's inequality for equal exponents `p` on a product of copies of a probability space: if every
+/-- Finner's inequality for equal exponents `p` on a product of probability measures on the real
+line: if every
 coordinate occurs in at most `1/p` of the functions, then `∫ ∏ g_j ^ p ≤ ∏ (∫ g_j) ^ p`. -/
 lemma finner {J : Type*} [Fintype J] [DecidableEq J] (g : J → (ι → ℝ) → ℝ≥0∞) (hg : ∀ j, Measurable (g j))
     (D : ι → Finset J) (hD : ∀ i j, j ∉ D i → Ignores (g j) i) (p : ℝ) (hp : 0 ≤ p)

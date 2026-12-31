@@ -88,7 +88,7 @@ def Irreducible (ℓ : V → V → ℝ) : Prop :=
   ∀ i j, Relation.ReflTransGen (fun i j => 0 < ℓ i j) i j
 
 omit [Fintype V] [DecidableEq V] in
-/-- A set closed under "has an inflow from" is everything. -/
+/-- A nonempty set closed under "has an inflow from" is everything. -/
 lemma closed_eq_univ {ℓ : V → V → ℝ} (hirr : Irreducible ℓ) {T : V → Prop} {i₀ : V} (h0 : T i₀)
     (hT : ∀ i, T i → ∀ j, 0 < ℓ i j → T j) (i : V) : T i := by
   induction hirr i₀ i with
@@ -848,7 +848,8 @@ theorem one_way_near (hK : 0 < K) (hℓ : ∀ i j, 0 ≤ ℓ i j) (hirr : Irredu
   · have := h1 i; simp only at this; linarith [(hts i).1]
   · have := h2 i; simp only at this; linarith [(hts i).1]
 
-/-- The change of biomass has the sign of the difference of the `r (2u/K - 1)`. -/
+/-- For a small new one-way edge between twins with `r (2u/K - 1) ≥ 0` at both, the change of
+biomass has the sign of the difference of the `r (2u/K - 1)`. -/
 theorem one_way_sign (hK : 0 < K) (hℓ : ∀ i j, 0 ≤ ℓ i j) (hirr : Irreducible ℓ)
     (hr : ∀ i, 0 ≤ r i) (hr1 : ∃ i, 0 < r i) (h : Twins ℓ a b) {u : V → ℝ} (hu : IsEquilibrium ℓ r K u)
     (ha : 0 ≤ r a * (2 * (u a / K) - 1)) (hb : 0 ≤ r b * (2 * (u b / K) - 1)) :
@@ -1059,7 +1060,8 @@ noncomputable def spectralBound (A : Matrix V V ℝ) : ℝ :=
 /-- The metapopulation growth rate: the spectral bound of `diag r + L`. -/
 noncomputable def growthRate (ℓ : V → V → ℝ) (r : V → ℝ) : ℝ := spectralBound (mat ℓ fun i => -r i)
 
-/-- A positive left eigenvector identifies the spectral bound. -/
+/-- A positive right and a positive left eigenvector for the same eigenvalue identify the spectral
+bound. -/
 lemma spectralBound_eq [Nonempty V] (hℓ : ∀ i j, 0 ≤ ℓ i j) {s : V → ℝ} {lam : ℝ} {φ ψ : V → ℝ}
     (hφ : ∀ i, 0 < φ i) (hφ1 : ∀ i, (mat ℓ s).mulVec φ i = lam * φ i)
     (hψ : ∀ i, 0 < ψ i) (hψ1 : ∀ i, (mat ℓ s).transpose.mulVec ψ i = lam * ψ i) :
@@ -1967,7 +1969,8 @@ lemma rate_out_eq {S : StreamNetwork V} {d q : ℝ} {a b : V} (hl : S.lev a = S.
     have h2 : ¬S.G.Adj j b := fun h' => hj ((hn j).2 h'.symm)
     simp [h1, h2]
 
-/-- **A string of one-way edges along one level of any network**, through patches with the same
+/-- **A string of one-way edges along one level of any connected network**, through patches with the
+same
 neighbours: if the intrinsic growth rates decrease along the string, the growth rate strictly
 decreases with the rate `k` of the new edges. -/
 theorem string_strictAnti {S : StreamNetwork V} {m : ℕ} {d q : ℝ} {r : V → ℝ} (hd : 0 < d) (hq : 0 ≤ q)

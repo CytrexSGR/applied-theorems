@@ -567,7 +567,8 @@ def dFp (P : Params) (i : ℝ) : ℝ :=
   + P.gs * P.d * ((P.lam + P.ge - P.d * i) + (P.lam + P.g + P.d - P.d * i))
   - P.g * P.beta * P.ge
 
-/-- The determinant of the Jacobian is `i * F'(i)`. -/
+/-- With `s` and `e` set to their equilibrium values for `i` (and `ge`, `beta` nonzero), the
+determinant of the Jacobian is `i * F'(i)`. -/
 theorem det_eq (P : Params) (i : ℝ) (hge : P.ge ≠ 0) (hb : P.beta ≠ 0) :
     (jac P ((P.lam + P.ge - P.d * i) * (P.lam + P.g + P.d - P.d * i) / (P.beta * P.ge))
       (i * (P.lam + P.g + P.d - P.d * i) / P.ge) i).det = i * dFp P i := by
@@ -918,7 +919,8 @@ theorem no_endemic_counterexample :
     have : i < 1 := by linarith [hq.rpos]
     linarith
 
-/-- With births but neither recovery nor vaccination the removed class stays empty. -/
+/-- With births but no recovery, vaccination, loss of immunity or disease deaths, the removed class
+is empty at every steady state: here `R0 = 5` but there is no endemic equilibrium. -/
 theorem no_endemic_no_recovery :
     Admissible ⟨1, 0, 0, 1, 0, 0, 10⟩ ∧ R0 ⟨1, 0, 0, 1, 0, 0, 10⟩ = 5 ∧
       ∀ s e i r, ¬ IsEndemic ⟨1, 0, 0, 1, 0, 0, 10⟩ s e i r := by
@@ -940,8 +942,9 @@ theorem example_nonvacuous : ∃ P : Params, Admissible P ∧ 0 < P.g ∧ 1 < R0
 
 
 /-- A Lyapunov estimate: if a bounded bilinear form dominates the squared norm and decreases
-along the linear part, then solutions of `y' = A y + g y` with `g` quadratically small decay
-exponentially. -/
+along the linear part, then solutions of `y' = A y + g y` with `g` quadratically small that start
+close
+to zero decay exponentially. -/
 theorem lyapunov_exp {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (B : E →L[ℝ] E →L[ℝ] ℝ) (A : E →L[ℝ] E) (g : E → E) (K e0 : ℝ) (hK : 0 ≤ K) (he0 : 0 < e0)
     (hpos : ∀ x, ‖x‖ ^ 2 ≤ B x x)

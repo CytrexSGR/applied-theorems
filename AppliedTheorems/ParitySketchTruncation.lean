@@ -66,7 +66,8 @@ less (`affSim_of_synSim`). For `m <= 4` such affine channels are written down ex
 
 Uniqueness: a Bernoulli(`p`) bit is uniform with probability `2 p` and zero otherwise. Coupling
 two such random sets of uniform coordinates shows that `P_p(G Z = v) / p^k` does not increase
-in `p`, and decreases strictly unless `G` is a coordinate sketch (`law_ratio`).
+in `p` on `(0, 1/2]`, and for `v` in the image of `G` decreases strictly unless `G` is a
+coordinate sketch (`law_ratio`).
 
 ## Sources
 
@@ -1610,8 +1611,8 @@ lemma sum_reverse3 {α β γ : Type*} [Fintype α] [Fintype β] [Fintype γ] (F 
   rw [sum_comm]
   exact sum_congr rfl fun a _ => sum_comm
 
-/-- A sketch is the output of a kernel applied to `k` source bits as soon as this is so for its
-law written with test functions. -/
+/-- Truncation dominates a sketch (`k ≤ n`) as soon as one stochastic kernel, applied to `k`
+source bits, gives the law of the sketch under both parameters. -/
 lemma dominates_of_expect {k n : ℕ} {p0 p1 : ℝ} (G : Matrix (Fin k) (Fin n) (ZMod 2))
     (K : (Fin k → ZMod 2) → (Fin k → ZMod 2) → ℝ) (hK0 : ∀ a b, 0 ≤ K a b)
     (hK1 : ∀ a, ∑ b, K a b = 1)
@@ -2810,8 +2811,9 @@ lemma sketchLaw_eq_zero {p : ℝ} {v : Fin k → ZMod 2} (h : ∀ z, G.mulVec z 
     sketchLaw p G v = 0 :=
   sum_eq_zero fun z _ => ite_eq_right (h z)
 
-/-- **Monotone ratio.** `P_p(G Z = v) / p ^ k` does not increase with `p`. It decreases strictly
-on the image of `G` if `G` is not surjective or has more than `k` non-zero columns. -/
+/-- **Monotone ratio.** For `0 < p ≤ 1/2`, `P_p(G Z = v) / p ^ k` does not increase with `p`. It
+decreases strictly on the image of `G` if `G` is not surjective or has more than `k` non-zero
+columns. -/
 lemma law_ratio {p0 p1 : ℝ} (h0 : 0 < p0) (h01 : p0 < p1) (h1 : p1 ≤ 1 / 2)
     (v : Fin k → ZMod 2) :
     sketchLaw p1 G v * p0 ^ k ≤ sketchLaw p0 G v * p1 ^ k ∧
@@ -3241,7 +3243,7 @@ lemma optimalExists_compl {k n : ℕ} {p0 p1 : ℝ} :
   have := key _ _ h
   rwa [sub_sub_cancel, sub_sub_cancel] at this
 
-/-- **No optimal sketch other than truncation, all `k < n`.** For two parameters on the same
+/-- **No optimal sketch other than truncation, all `k ≤ n`.** For two parameters on the same
 side of `1/2`, some linear sketch is optimal exactly when truncation is. -/
 theorem optimalExists_iff_same_side {k n : ℕ} (hkn : k ≤ n) {p0 p1 : ℝ} (h0 : 0 < p0)
     (h0' : p0 < 1) (h1 : 0 < p1) (h1' : p1 < 1) (hs : 0 ≤ (1 / 2 - p0) * (1 / 2 - p1)) :

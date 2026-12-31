@@ -852,7 +852,7 @@ def CrossFirst (q : Rule ι) (z : ι → ℝ) : Prop :=
   ∀ p h a b, q (p :: h) (a, b) ≠ 0 → (∃ u ∈ undecided p, z u = 1) →
     (∃ v ∈ undecided p, z v = -1) → z a ≠ z b
 
-/-- The key inequality: a potential function for `sum p(1-p) - V`. -/
+/-- The key inequality: a potential function for `2 sum p(1-p) - V`. -/
 lemma cross_potential (hq : IsPivotal q) {z : ι → ℝ} (hz : ∀ i, z i = 1 ∨ z i = -1)
     (hc : CrossFirst q z) {t : ℝ} (ht : 0 < t) {k h} (hp : Adm p) (hk : #(undecided p) ≤ k) :
     2 * (∑ i, p i * (1 - p i) * 1) - spread q z k h p
@@ -1845,9 +1845,10 @@ lemma proposal_cluster (test : Bool) (hin : ∀ c i j, d (c, i) (c, j) = d₁ i 
     field_simp
   · rw [mul_zero]
 
-/-- **Independent clusters.** If units of other clusters are always farther away than every unit
-of the own cluster, the variance of the local pivotal method is the sum of the variances of the
-clusters, each run on its own. -/
+/-- **Independent clusters.** If the inclusion probabilities of every cluster have an integer sum
+and
+units of other clusters are always farther away than every unit of the own cluster, the variance of
+the local pivotal method is the sum of the variances of the clusters, each run on its own. -/
 theorem var_clusters (test : Bool) (hin : ∀ c i j, d (c, i) (c, j) = d₁ i j)
     (hfar : ∀ c e i j k, c ≠ e → d₁ i k < d (c, i) (e, j))
     (hd : ∀ u v, d u v = d v u) (hd₁ : ∀ i j, d₁ i j = d₁ j i)

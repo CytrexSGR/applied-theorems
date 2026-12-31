@@ -3,7 +3,8 @@ import Mathlib
 /-!
 The turbo decoder computes, step by step, the messages of belief propagation on the two-code network
 (after McEliece, MacKay and Cheng), for every block length and interleaver and every pair of binary-input
-trellis codes with a common finite state set, positive channel weights and strictly positive end-state
+trellis codes with a common finite state set, positive channel weights and priors and strictly
+positive end-state
 weights (a trellis forced into a fixed end state is not covered). Each constituent code is one factor node.
 -/
 

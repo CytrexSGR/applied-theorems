@@ -52,7 +52,8 @@ Corollary (`vonBertalanffy_unimodal`): with age `0` the age of recruitment, `t�
 ## What is not proved, and limits of the model
 
 * Annual age-class models with the Baranov catch equation are the case of `M`, `s`, `w` constant within
-  each year. There `g` is a sawtooth and not unimodal, so (1) to (4) do not apply, only the bound (5)
+  each year. There `g` is in general a sawtooth and not unimodal, so (1) to (4) do not apply, only
+  the bound (5)
   does. `Y` can then have two maxima; no such example is formalised here.
 * One cohort and one growth curve. Sums over sexes or morphs with different curves are not covered.
   Several fleets are covered only with a common weight at age and all `F` scaled together, `s`
@@ -341,7 +342,7 @@ lemma integral_Ioo_deriv (hd : ∀ u, HasDerivAt φ (φ' u) u) (hc : Continuous 
   exact intervalIntegral.integral_eq_sub_of_hasDerivAt (fun u _ => hd u)
     (hc.intervalIntegrable _ _)
 
-/-- A subset of `Ioo a b` squeezed between `Ioo` and `Icc` of the same ends. -/
+/-- The integral of `φ'` over a set squeezed between `Ioo a b` and `Icc a b` is `φ b - φ a`. -/
 lemma integral_squeezed (hd : ∀ u, HasDerivAt φ (φ' u) u) (hc : Continuous φ') {a b : ℝ}
     (hab : a ≤ b) {E : Set ℝ} (h1 : Ioo a b ⊆ E) (h2 : E ⊆ Icc a b) :
     ∫ u in E, φ' u = φ b - φ a := by
@@ -867,7 +868,7 @@ lemma lap_Fx (hH : BoundedWeight H B) (hi : IntegrableOn H (Ioi 0))
 
 /-! ### The maximiser -/
 
-/-- `H` agrees almost everywhere on `(0, ∞)` with a nonincreasing function. -/
+/-- `H` agrees almost everywhere on `J` with a function that is nonincreasing on `J`. -/
 def AEAntitone (H : ℝ → ℝ) (J : Set ℝ) : Prop :=
   ∃ k : ℝ → ℝ, AntitoneOn k J ∧ H =ᵐ[volume.restrict J] k
 
@@ -2446,8 +2447,8 @@ theorem exists_unimodalAt_of_quasiconcaveOn {P : Stock}
     · exact absurd h (not_le.mpr hdrop)
     · exact absurd (lt_of_le_of_lt (h.trans e2) hn) (lt_irrefl _)
 
-/-- With a quasi-concave cohort biomass, `Y` is quasi-concave for every selectivity, also when
-`∫ s g` is zero or infinite. -/
+/-- With a bounded, quasi-concave cohort biomass, `Y` is quasi-concave for every selectivity, also
+when `∫ s g` is zero or infinite. -/
 theorem quasiconcaveOn_ypr {P : Stock} {s : ℝ → ℝ} (hs : IsSelectivity P.lam s)
     (hb : BddAbove (biomass P '' ages P.lam))
     (hq : QuasiconcaveOn ℝ (ages P.lam) (biomass P)) : QuasiconcaveOn ℝ (Ioi 0) (ypr P s) := by

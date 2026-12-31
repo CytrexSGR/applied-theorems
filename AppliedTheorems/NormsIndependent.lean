@@ -312,7 +312,8 @@ lemma peak_contraction {b g : ℝ} (hb : 1 ≤ b) (h : g ^ 2 ≤ 4 * b) : peak (
     simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
   rw [e0, e1, len]
 
-/-- `ω > 0` (i.e. `g² > 4b`): there is transient growth, the peak exceeds 1. -/
+/-- `ω > 0` with `g > 0` (i.e. `g > 0` and `g² > 4b`): there is transient growth, the peak
+exceeds 1. -/
 lemma one_lt_peak {b g : ℝ} (hb : 1 ≤ b) (hg : 0 < g) (h : 4 * b < g ^ 2) : 1 < peak (M b g) := by
   set x := g / 2 with hx
   have d0 : HasDerivAt (len b g x 1) (2 * (-x ^ 2 + g * x - b)) 0 := by

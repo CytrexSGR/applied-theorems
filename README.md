@@ -97,8 +97,8 @@ extension of these.
 
 Limits: we worked from version 1. The published version (J. Math. Biol. 92, 47, 2026,
 [doi:10.1007/s00285-026-02366-6](https://doi.org/10.1007/s00285-026-02366-6)) was not available to us in full, so its
-conjectures may be worded differently. For one-way links the biomass statements hold for small rates only, as in the
-paper.
+conjectures may be worded differently. For one-way links the biomass statements are proved for small rates only, as in
+the paper.
 
 ## One steady level for a disease that stays
 
@@ -132,8 +132,8 @@ Das and Stolerman ([arXiv:2308.01998v1](https://arxiv.org/abs/2308.01998v1)) stu
 infection rate. They conjectured that four families of networks, with extra links between the other places, share one
 epidemic threshold.
 
-> If each of the other `M - 1` places sends the same share `x` of its residents to the hub, the links among them do not
-> change `R0`, and the conjectured threshold holds for every `M ≥ 3`.
+> If travel shares are symmetric, `b0/g < 1` and each of the other `M - 1` places sends the same share `x` of its
+> residents to the hub, the links among them do not change `R0`, and the conjectured threshold holds for every `M ≥ 3`.
 
 The open interval for `x` in the conjectures misses an end point where the outbreak can die out; we treat this as a
 wording slip. Two misprinted matrices are read with rows summing to 1 and one common share to the hub.
@@ -222,16 +222,17 @@ equality, are sufficient. Boyer-Kassem,
 Duchêne and Guerci (2016, [arXiv:1501.04901](https://arxiv.org/abs/1501.04901)) had asked for general tests of
 such models with degenerate measurements.
 
-**[`AttentionNesting.lean`](AppliedTheorems/AttentionNesting.lean): rate-distortion theory to rational
-inattention.** State `x` pays `w_x` if it is matched, and attention costs `λ` per unit of mutual information. The
-choices at a higher cost are a garbling of those at a lower cost, for every prior and all costs, if and only if
-`Σ (1 - w_min / w_x) ≤ 2`. Otherwise there is an exact cost threshold. Equal weights are the classical case of
-Equitz and Cover (1991). That consideration sets need not be nested was known (Caplin, Dean and Leahy 2019).
+**[`AttentionNesting.lean`](AppliedTheorems/AttentionNesting.lean): rate-distortion theory to rational inattention.**
+State `x` pays `w_x` if it is matched, and attention costs `λ` per unit of mutual information. The choices at a higher
+cost are a garbling of those at a lower cost, for every prior with full support and all costs, if and only if `Σ (1 -
+w_min / w_x) ≤ 2`. Otherwise there is an exact cost threshold. Equal weights are the classical case of Equitz and Cover
+(1991). That consideration sets need not be nested was known (Caplin, Dean and Leahy 2019).
 
-**[`NestedSuppliers.lean`](AppliedTheorems/NestedSuppliers.lean): extremal combinatorics to supply networks.** Among
-all networks with the same number of suppliers per buyer, the nested one serves the least demand on average, for
-every concave increasing payoff, if popular suppliers are never more likely to be the stronger ones. The unit
-case with exchangeable failures and no capacities is a routine consequence of shifting.
+**[`NestedSuppliers.lean`](AppliedTheorems/NestedSuppliers.lean): extremal combinatorics to supply networks.** Among all
+networks with the same number of suppliers per buyer, the nested one serves the least demand on average, for every
+concave increasing payoff, if every event in which the more popular of two suppliers is the stronger one is at most as
+likely as the same event with their two capacities swapped. The unit case with exchangeable failures and no capacities
+is a routine consequence of shifting.
 
 **[`OrientedGain.lean`](AppliedTheorems/OrientedGain.lean): matrix analysis to directed networks.** A sharp bound on
 the resolvent norm in terms of the longest directed path, for networks without directed cycles in which every
@@ -294,18 +295,18 @@ earlier Lean version. Tell us if there is one.
 | File | Statement |
 |---|---|
 | `BodeEntropy` (*) | Bode's sensitivity integral in discrete time as a difference of Gaussian entropy rates |
-| `CrossLearning` (*) | Cross's learning rule with one learner stays close to the replicator equation for small steps |
+| `CrossLearning` (*) | Cross's learning rule with one learner stays close to the replicator equation over any fixed time span for small steps |
 | `DelayEmbedding` | Delay embedding for compact invariant sets, in the style of Takens and of Sauer, Yorke and Casdagli |
 | `HadwigerBoxes` (*) | Hadwiger's theorem for boxes, not for general convex bodies |
 | `HardyObstruction` (*) | The Hardy state is non-local although its cohomological obstruction vanishes |
 | `HeavyTailWigner` (*) | A heavy-tailed Wigner matrix without a semicircle limit under any scaling |
 | `LogSobolevDecay` | A log-Sobolev inequality gives exponential entropy decay for finite reversible chains |
-| `LogisticControl` (*) | Small parameter changes steer the logistic map to any periodic orbit |
+| `LogisticControl` (*) | At `r = 4`, small parameter changes steer the logistic map from almost every start to any periodic orbit |
 | `NormsIndependent` (*) | Four measures of transient growth, none a function of another |
 | `QuestionOrder` (*) | Order effects of two yes/no questions as projections, and the QQ equality |
 | `QuickestDetection` (*) | Shiryaev's threshold rule is optimal, finite horizon and finite alphabet |
 | `ReplicatorLotkaVolterra` | Hofbauer's correspondence between the replicator and Lotka-Volterra equations |
-| `SmallWorld` (*) | Kleinberg's small-world grid: greedy routing is fast only for exponent 2 |
+| `SmallWorld` (*) | Kleinberg's small-world grid: among exponents `q ≥ 0`, greedy routing is fast only for exponent 2 |
 | `TurboBeliefPropagation` (*) | The turbo decoder is belief propagation, message by message |
 
 Each file starts with what is proved, most also with what is not. Please read that part before citing a file:

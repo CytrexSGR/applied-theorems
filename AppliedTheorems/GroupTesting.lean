@@ -33,8 +33,8 @@ The parameter `θ` is restricted to `(0, 1)`, as in the source.
 Write `s = t - 1` and `q(r) = P(Po(r) ≤ s)`.
 
 1. Location of `r*`. The central limit theorem gives `P(Po(n) ≤ n) → 1/2`; monotonicity in `n`
-   then gives median bounds for `q(s + δ)`, `4/5 ≤ δ ≤ 1`. They imply `s ≤ r* ≤ s + 1` and
-   `q(r*) ≤ 1/2`.
+   then gives the median bounds `q(s) ≥ 1/2` and `q(s + δ) ≤ 1/2`, `4/5 ≤ δ ≤ 1` (for `s = 1`
+   the shift `δ = 7/10` is computed directly). They imply `s ≤ r* ≤ s + 1` and `q(r*) ≤ 1/2`.
 2. It suffices to show `p < q ^ (2 - α)` (the reduction of the source).
 3. With `P(α) = α ^ s Λ(r (1 - α)² / α)`, `Λ(z) = Σ_j (s choose j) z ^ j / j!`, one has
    `∂α p = r Σ_b P(B = b) P(X = s - b)²`, and the sum is a constant times
@@ -42,7 +42,8 @@ Write `s = t - 1` and `q(r) = P(Po(r) ≤ s)`.
    inside follows from `f'(0) < 0` and the fact that `r + P'/P + log q` changes sign at most
    once.
 4. `f'(0) < 0` is the inequality `r (P(Po(r) = s) / q)² < -log q` on `[s, s + 1]`.
-5. For `s ≥ 2`, `P` is log-convex: `v = z Λ'/Λ` satisfies a Riccati equation (from Laguerre's
+5. For `s ≥ 2` and `r` in `[s, s + 1]`, `P` is log-convex on `(0, 1)`: `v = z Λ'/Λ` satisfies a
+   Riccati equation (from Laguerre's
    differential equation), and is compared with the positive root of an explicit quadratic.
    The sign conditions are polynomial inequalities with integer coefficients, certified by
    non-negativity of the coefficients after substitutions, checked by the kernel

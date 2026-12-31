@@ -498,7 +498,8 @@ lemma exists_weight_sorted (U : ∀ i j, α i → α j → ℝ) (x x' : ∀ i, �
       cases z i <;> cases z j <;> simp [spin] <;> ring
   simp only [pot, energy, Pi.zero_apply, zero_mul, sum_const_zero, add_zero, ← sum_add_distrib, key]
 
-/-- **The conditional comparison.**  For fixed unordered pairs, the sum over the orientations of
+/-- **The conditional comparison.**  For fixed unordered pairs, the Gibbs weighted sum over the
+orientations of
 `φ (F x - F x')` is at most that of `φ (∑ i, c i z i)` over the disagreement set. -/
 theorem sorted_dom (U : ∀ i j, α i → α j → ℝ) (hU : Supermodular U)
     (F : (∀ i, α i) → ℝ) (c : V → ℝ) (hF : HasIncrOn F c) (φ : ℝ → ℝ)
@@ -1578,7 +1579,7 @@ lemma var_linStat_le (K : V → V → ℝ) (hK : ∀ i j, 0 ≤ K i j) (f c : V 
     (mul_nonneg (hc i) (hc j))
   linear_combination this / 4
 
-/-- `E_h e^{tS} E_h e^{-tS} ≤ exp(t^2 c^T Σ c / 4)` for every field `h`. -/
+/-- `E_h e^{tS} E_h e^{-tS} ≤ exp(t^2 c^T Σ c / 4)` for every field `h`, if `c ≥ 0`. -/
 theorem linStat_mgf (K : V → V → ℝ) (hK : ∀ i j, 0 ≤ K i j) (h c : V → ℝ) (hc : ∀ i, 0 ≤ c i)
     (t : ℝ) :
     avg K h (fun x => Real.exp (t * linStat c x)) * avg K h (fun x => Real.exp (-t * linStat c x))
@@ -1942,7 +1943,7 @@ theorem convexOrder_odd (K : V → V → ℝ) (hK : ∀ i j, 0 ≤ K i j)
     fun x => sum_congr rfl fun i _ => by ring
   simpa only [e] using h
 
-/-- `E e^{S} ≤ exp(c^T Σ c / 8)` at zero field. -/
+/-- `E e^{S} ≤ exp(c^T Σ c / 8)` at zero field, for `c ≥ 0`. -/
 lemma mgf_zero_upper (K : V → V → ℝ) (hK : ∀ i j, 0 ≤ K i j) (c : V → ℝ) (hc : ∀ i, 0 ≤ c i) :
     avg K 0 (fun x => Real.exp (linStat c x)) ≤ Real.exp (corrForm K c / 8) := by
   have h := linStat_mgf K hK 0 c hc 1
@@ -2612,11 +2613,12 @@ lemma cfnGraph_reachable (v : Fin (n + 1)) : (cfnGraph p).Reachable 0 v := by
         exact h1.trans h2.reachable
   exact this _ v rfl
 
-/-- The edges, as unordered pairs, of a walk. -/
+/-- The indices `k` of the tree edges `{k + 1, p k}` that a walk uses. -/
 def walkEdges {i j : Fin (n + 1)} (q : (cfnGraph p).Walk i j) : Finset (Fin n) :=
   univ.filter fun k => s(k.succ, p k) ∈ q.edges
 
-/-- `Σ i j` is the product of the edge correlations along the path from `i` to `j`. -/
+/-- `E x_i x_j` is the product of the signed edge correlations `ρ e` along the path from `i` to `j`.
+-/
 theorem cfn_corr {i j : Fin (n + 1)} (q : (cfnGraph p).Walk i j)
     (hq : q.IsPath) :
     ∑ x, cfnProb p ρ x * (spin (x i) * spin (x j)) = ∏ k ∈ walkEdges p q, ρ k := by
@@ -2749,7 +2751,7 @@ theorem cfn_convexOrder (hρ : ∀ k, |ρ k| < 1) : ∃ τ : Fin (n + 1) → Boo
   simp only [cfn_eq_avg p ρ hp hρ, hτ]
   exact convexOrder_signed _ (cfnCoupling_abs_nonneg p ρ) τ 0 F c hF φ hφ
 
-/-- **(ii) for the CFN model.** -/
+/-- **(ii) for the CFN model**, upper bound: `E e^{F - E F} ≤ exp(λ_max |c|^2 / 4)`. -/
 theorem cfn_mgf_le_lamMax (hρ : ∀ k, |ρ k| < 1) (F : (Fin (n + 1) → Bool) → ℝ)
     (c : Fin (n + 1) → ℝ) (hF : HasIncr F c) :
     ∑ x, cfnProb p ρ x * Real.exp (F x - ∑ y, cfnProb p ρ y * F y)

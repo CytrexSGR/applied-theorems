@@ -46,7 +46,8 @@ The statement (110)/(111) "for all `λ ≥ 1`", by the following.
 Finite `λ`:
 * `conjecture_false`: for every real `λ ≥ 4000` there are no `K, N0` with
   `|H_λ(N) - (N log 2 - (1/2) log N)| ≤ K` for all `N ≥ N0`.
-* `conjecture_false_explicit`: the same for an explicit weight, with no assumption left.
+* `conjecture_false_explicit`: some weight obeys the rules and has this property, so no assumption
+  is left.
 * `conjecture_false_exponential`: the form (111). For every real `λ ≥ 4000` there are no `a > 0`,
   `b`, `N0` with `a 2^N/√N ≤ e^(H_λ) ≤ b 2^N/√N` for all `N ≥ N0`. It is stated with the
   explicit path count and without the definitions `Z`, `P`, `Hren`.
@@ -1553,7 +1554,9 @@ theorem conjecture_false {W : List Bool → ℕ} (hW : IsWeight W) (lam : ℝ) (
   have h2 := Hren_antitone hW N 4000 lam (by norm_num) hl
   linarith
 
-/-- The same with the weight made explicit, so that nothing is assumed. -/
+/-- The same as an existence statement: some weight obeys the rules and has this property, so
+nothing
+is assumed. -/
 theorem conjecture_false_explicit :
     ∃ W : List Bool → ℕ, IsWeight W ∧ ∀ lam : ℝ, 4000 ≤ lam →
       ¬ ∃ K : ℝ, ∃ N0 : ℕ, ∀ N ≥ N0,

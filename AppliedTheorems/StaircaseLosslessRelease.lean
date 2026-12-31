@@ -39,8 +39,8 @@ Markov kernel `u ↦ law of (Y₁,Y₂)` with `Yᵢ ∼ u + μᵢ` for every `u`
   shows that the irrationality hypothesis can be met.
 * Complement C, for `L(x) = x`, where `g_L(e^-e) = 1 / (1 + e^{e/2})` (`gOpt_id`,
   `absRelease_iff_optimal`):
-  - `absRelease_necessary`: if `g_L(e^-e₂) = p/m` and a release of the two optimal noises
-    exists, then `g_L(e^-e₁) = a/m` with an integer `p < a < m/2` (for every representation
+  - `absRelease_necessary`: if `0 < e₁ < e₂`, `g_L(e^-e₂) = p/m` and a release of the two optimal
+    noises exists, then `g_L(e^-e₁) = a/m` with an integer `p < a < m/2` (for every representation
     `p/m`, so in particular for lowest terms);
   - `countable_absRelease`: the pairs `(e₁,e₂)`, `0 < e₁ < e₂`, with a release are countable;
   - `absRelease_example`: `(log (9/4), log 16)` has a release, in fact by post-processing
@@ -66,8 +66,10 @@ Markov kernel `u ↦ law of (Y₁,Y₂)` with `Yᵢ ∼ u + μᵢ` for every `u`
 * "Lossless" means that the joint privacy level equals the level of the finer release.  Nothing is
   said about approximate `(ε,δ)` privacy.
 * The constant `c` in `excess_cost` is not quantified.
-* Theorem 1 needs `g₂` irrational.  For rational `g₂` there is only the necessary condition of
-  Complement C (absolute loss) and one example; there is no classification.
+* Theorem 1 needs `g₂` irrational.  For rational `g₂` there is no classification.  There are only
+  necessary conditions (`num_zeros_of_release`, and Complement C for the absolute loss) and some
+  cases with a release: equal parameters, `g₁ = g₂ ∈ {0, 1/2, 1}` with `q₂ < q₁`
+  (`staircase_eq_conv`), and one example for the absolute loss (`staircase_example_conv`).
 
 ## Proof idea
 
@@ -1148,7 +1150,7 @@ lemma continuous_phase {q : ℝ} (hq : q ∈ Ioo (0 : ℝ) 1) (g : ℝ) : Contin
   continuous_iff_continuousAt.2 fun w => (hasStrictDerivAt_phase hq g w).hasDerivAt.continuousAt
 
 /-- If every zero of the numerator of `V(q₂,g₂)` with irrational `g₂` is a zero of the numerator
-of `V(q₁,g₁)`, then `phase q₁ g₁` is locally a rational multiple of `phase q₂ g₂`. -/
+of `V(q₁,g₁)`, then `phase q₁ g₁` is near `0` a constant real multiple of `phase q₂ g₂`. -/
 lemma phase_proportional {q₁ q₂ g₁ g₂ : ℝ} (hq₁ : q₁ ∈ Ioo (0 : ℝ) 1)
     (hq₂ : q₂ ∈ Ioo (0 : ℝ) 1) (h0 : 0 ≤ g₂) (hirr : Irrational g₂)
     (h : ∀ w, num q₂ g₂ w = 0 → num q₁ g₁ w = 0) :
@@ -1346,7 +1348,7 @@ lemma phase_proportional {q₁ q₂ g₁ g₂ : ℝ} (hq₁ : q₁ ∈ Ioo (0 : 
   linarith
 
 open Polynomial in
-/-- **Zero set inclusion forces equal parameters.** -/
+/-- **For irrational `g₂`, zero set inclusion forces equal parameters.** -/
 theorem eq_of_num_zeros {q₁ q₂ g₁ g₂ : ℝ} (hq₁ : q₁ ∈ Ioo (0 : ℝ) 1)
     (hq₂ : q₂ ∈ Ioo (0 : ℝ) 1) (h0 : 0 ≤ g₂) (hirr : Irrational g₂)
     (h : ∀ w, num q₂ g₂ w = 0 → num q₁ g₁ w = 0) : q₁ = q₂ ∧ g₁ = g₂ := by
@@ -1523,7 +1525,8 @@ lemma isRelease_shiftKernel (lam : Measure (ℝ × ℝ)) [IsProbabilityMeasure l
     rfl
   · exact (isDP_pair_iff ε lam).2 hj
 
-/-- A release of two staircase noises forces the zero set inclusion. -/
+/-- A release of two staircase noises at joint level `-log q₂`, with `g₂ ∈ (0,1)`, forces the zero
+set inclusion. -/
 theorem num_zeros_of_release {q₁ q₂ g₁ g₂ : ℝ} (hq₁ : q₁ ∈ Ioo (0 : ℝ) 1)
     (hq₂ : q₂ ∈ Ioo (0 : ℝ) 1) (hg₁ : g₁ ∈ Icc (0 : ℝ) 1) (hg₂ : g₂ ∈ Ioo (0 : ℝ) 1)
     {κ : Kernel ℝ (ℝ × ℝ)}
@@ -1668,7 +1671,8 @@ theorem eq_of_postprocessing {q₁ q₂ g₁ g₂ : ℝ} (hq₁ : q₁ ∈ Ioo (
 
 /-! ## Post-processing and the exponential mechanism -/
 
-/-- If the finer noise is the coarser one plus independent noise, a release exists. -/
+/-- If the coarser noise is the finer one plus independent noise and the finer one is `ε`-DP,
+a release at level `ε` exists. -/
 lemma isRelease_of_conv {μ₁ μ₂ ν : Measure ℝ} [IsProbabilityMeasure μ₂] [IsProbabilityMeasure ν]
     {ε : ℝ} (h : μ₂ ∗ ν = μ₁) (hs : ShiftBound (ENNReal.ofReal (Real.exp ε)) id μ₂) :
     ∃ κ, IsRelease κ μ₁ μ₂ ε := by
@@ -1935,7 +1939,8 @@ lemma staircase_add_int {q : ℝ} (hq : 0 < q) (g : ℝ) (n : ℤ) :
   rw [this, smul_smul, ENNReal.mul_inv (Or.inl c0) (Or.inl ct), mul_right_comm,
     ENNReal.inv_mul_cancel c0 ct, one_mul]
 
-/-- For irrational `g` no release of the exponential mechanism at two levels exists. -/
+/-- For irrational `g` and `0 < t₁ < t₂` no jointly `t₂`-DP release of the exponential mechanism
+at the levels `t₁` and `t₂` exists. -/
 theorem expMech_no_release {t₁ t₂ g : ℝ} (hg : Irrational g) (ht₁ : 0 < t₁) (h : t₁ < t₂) :
     ¬ ∃ κ : Kernel ℝ (ℝ × ℝ), IsMarkovKernel κ
       ∧ (∀ u, (κ u).map Prod.fst = expMech t₁ g u)
@@ -2015,7 +2020,7 @@ def AbsRelease (e₁ e₂ : ℝ) : Prop :=
   ∃ κ : Kernel ℝ (ℝ × ℝ), IsRelease κ (staircase (Real.exp (-e₁)) (gammaAbs e₁))
     (staircase (Real.exp (-e₂)) (gammaAbs e₂)) e₂
 
-/-- **Necessary condition.** If `gammaAbs e₂ = p / m` and a release exists, then
+/-- **Necessary condition.** If `0 < e₁ < e₂`, `gammaAbs e₂ = p / m` and a release exists, then
 `gammaAbs e₁ = a / m` with `p < a < m / 2`. -/
 theorem absRelease_necessary {e₁ e₂ : ℝ} (he₁ : 0 < e₁) (h : e₁ < e₂) {p m : ℕ} (hm : 0 < m)
     (hp : gammaAbs e₂ = p / m) (hrel : AbsRelease e₁ e₂) :
@@ -2070,7 +2075,8 @@ theorem absRelease_necessary {e₁ e₂ : ℝ} (he₁ : 0 < e₁) (h : e₁ < e�
     have : (2 : ℝ) * a < m := by linarith
     exact_mod_cast this
 
-/-- **Countability.** The pairs of levels which allow a release form a countable set. -/
+/-- **Countability.** The pairs of levels `0 < e₁ < e₂` which allow a release form a countable
+set. -/
 theorem countable_absRelease :
     {e : ℝ × ℝ | 0 < e.1 ∧ e.1 < e.2 ∧ AbsRelease e.1 e.2}.Countable := by
   have inj : Function.Injective (Prod.map gammaAbs gammaAbs) :=
@@ -3803,7 +3809,9 @@ theorem optValue_le_worstCost {L : ℝ → ℝ} (hL : IsLoss L) {e : ℝ} (he : 
   have opt := (optimal_additive hL he).2.2.2 _ P ((isDP_additive_iff _ _).2 hs1)
   exact opt.1.trans hc1
 
-/-- **Corollary B, quantitative form.** If `g_L(e^-e₂)` is irrational then there is `c > 0` such
+/-- **Corollary B, quantitative form.** If `0 < e₁ < e₂` and `g_L(e^-e₂)` is irrational then there
+is
+`c > 0` such
 that every release with `(Y₁,Y₂)` jointly `e₂`-DP and `Y₁` `e₁`-DP loses at least `c` against the
 optimum in one of the two answers. -/
 theorem excess_cost {L : ℝ → ℝ} (hL : IsLoss L) {e₁ e₂ : ℝ} (he₁ : 0 < e₁) (h : e₁ < e₂)
@@ -3876,7 +3884,8 @@ theorem excess_cost {L : ℝ → ℝ} (hL : IsLoss L) {e₁ e₂ : ℝ} (he₁ :
   have := Real.exp_injective this.1
   linarith
 
-/-- **Corollary B.** If `g_L(e^-e₂)` is irrational, no release has `(Y₁,Y₂)` jointly `e₂`-DP,
+/-- **Corollary B.** If `0 < e₁ < e₂` and `g_L(e^-e₂)` is irrational, no release has `(Y₁,Y₂)`
+jointly `e₂`-DP,
 `Y₁` `e₁`-DP and both answers worst case optimal. -/
 theorem no_optimal_release {L : ℝ → ℝ} (hL : IsLoss L) {e₁ e₂ : ℝ} (he₁ : 0 < e₁) (h : e₁ < e₂)
     (hirr : Irrational (gOpt L (Real.exp (-e₂)))) :

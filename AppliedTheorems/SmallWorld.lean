@@ -468,7 +468,7 @@ lemma avg_ge (q : ℝ) (m : ℕ) (b : ℝ) (b0 : 0 ≤ b) (hn : 0 < n) (hm : 2 *
   refine le_trans (le_of_eq ?_) s
   ring
 
-/-- links too uniform (`q < 2`): they rarely hit the neighbourhood of the target -/
+/-- links too uniform (`0 ≤ q < 2`): they rarely hit the neighbourhood of the target -/
 lemma lower_small (q : ℝ) (q0 : 0 ≤ q) (q2 : q < 2) :
     ∀ᶠ n : ℕ in atTop, (1/48) * (n:ℝ)^((2-q)/3) ≤ avgT q n := by
   set e := (2-q)/3 with he
@@ -774,7 +774,7 @@ theorem other_q_polynomial (q : ℝ) (q0 : 0 ≤ q) (q2 : q ≠ 2) :
   · exact ⟨1/48, (2-q)/3, by norm_num, by linarith, lower_small q q0 h⟩
   · exact ⟨1/256, (q-2)/(2*q), by norm_num, div_pos (by linarith) (by linarith), lower_big q h⟩
 
-/-- hence `q = 2` strictly beats every other exponent on all grids larger than a size that
+/-- hence `q = 2` strictly beats every other exponent `q ≥ 0` on all grids larger than a size that
 depends on `q` -/
 theorem q2_optimal (q : ℝ) (q0 : 0 ≤ q) (q2 : q ≠ 2) :
     ∀ᶠ n : ℕ in atTop, avgT 2 n < avgT q n := by

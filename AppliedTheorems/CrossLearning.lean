@@ -1,7 +1,8 @@
 import Mathlib
 
 /-!
-Cross's learning rule with ONE learner and stationary rewards in `[0,1]`: started at `y 0`, the process
+Cross's learning rule with ONE learner and stationary rewards taking finitely many values in
+`[0,1]`: started at `y 0`, the process
 after `n` steps of size `α` is close in mean square to `y (nα)`, uniformly for `nα ≤ T`, as `α → 0`, where
 `y` is a given solution of the replicator equation. The two-player theorem of Börgers and Sarin is not
 proved here.
@@ -207,8 +208,9 @@ theorem euler_error (hd : Data p val) (y : ℝ → Fin n → ℝ)
   rw [e]; refine this.trans (le_of_eq (by ring))
 
 set_option maxHeartbeats 2000000 in
-/-- Convergence in the continuum limit: Cross learning with step α stays in mean square close to
-any simplex solution y of the replicator ODE, uniformly for times N·α ≤ T, as α → 0. -/
+/-- Convergence in the continuum limit: Cross learning with step α, started at y 0, stays in mean
+square
+close to any simplex solution y of the replicator ODE, uniformly for times N·α ≤ T, as α → 0. -/
 theorem cross_converges (hd : Data p val) (y : ℝ → Fin n → ℝ)
     (hy : ∀ t, Simplex (y t)) (hode : ∀ t i, HasDerivAt (fun s => y s i) (F p val (y t) i) t)
     (T ε : ℝ) (hε : 0 < ε) :

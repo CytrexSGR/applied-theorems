@@ -32,9 +32,12 @@ data are `theta` (total mass) and `moment n i = int g n i`. The quantity to be b
   `max(theta) * sum_(k > n-2-r) (2k+r+1) k (k+r+1) r! k! / (r+k+1)!`.
   `theorem3_exponential`: for `n = 2r + 2` this is at most `max(theta) * 16 n^3 / 2^n`.
 * Theorem 4, folded spectrum, `h_i = g_i + g_(n-i)`, `T = 0`. A nontrivial combination of
-  `1, h_1, ..., h_(n/2), d` has at most `n/2 + 1` distinct zeros on `[-inf, 0]`, and at most `n/2`
-  without `d` (`theorem4_zeros`; `n/2` is rounded down). Hence the conclusion of Theorem 2 holds for
-  the folded data with index `n/2 + 1` (`theorem4_momentTheorem`, `foldData_eq_moments`). For even
+  `1, h_1, ..., h_(n/2), d` has at most `n/2 + 1` zeros on `[-inf, 0]`, counted with multiplicity at
+  points `S < 0`, and at most `n/2` without `d` (`chebSystem_fold`; `theorem4_zeros` states this for
+  distinct zeros; `n/2` is rounded down). With a sign condition, also part of `chebSystem_fold`,
+  this
+  gives the conclusion of Theorem 2 for the folded data with index `n/2 + 1`
+  (`theorem4_momentTheorem`, `foldData_eq_moments`). For even
   `n` the entry `h_(n/2)` is twice the middle class, which does not change the information.
 * Theorem 5 (`g_add_g_neg`, `theorem5`). `g n i S + g n (n-i) (-S) = 1/i + 1/(n-i)`. So the DFE
   `(delta_S + delta_(-S)) / 2` has the folded counts of a neutral spectrum for every `n`, while its
@@ -58,8 +61,9 @@ data are `theta` (total mass) and `moment n i = int g n i`. The quantity to be b
 
 1. Zero counting. Differentiating and multiplying by exponentials removes one term at a time
    (a Rolle argument, as in the Laplace form of Descartes' rule of signs).
-2. Markov-Krein. For a system with such zero bounds (`ChebSystem`), a supporting hyperplane of the
-   moment cone gives a dual polynomial; its zeros carry every extremal DFE, and the zero bound fixes
+2. Markov-Krein. For a system with such zero bounds and a sign condition at `T` (`ChebSystem`), a
+   supporting hyperplane of the cone of all pairs (data, divergence) gives a dual polynomial; its
+   zeros carry every extremal DFE, and the zero bound fixes
    the index and uniqueness (`momentTheorem_of_chebSystem`).
 3. Folded case. With `S = -2t` the dual polynomial becomes an even power series whose coefficients
    are the values `P(k)` of a low degree polynomial, up to positive weights. Descartes' rule for
@@ -920,7 +924,7 @@ lemma hasZeros_lap_prod {K : ℕ} (M : Multiset ℝ) (w : ℝ[X]) (h : HasZeros 
     rw [e2]
     exact h2.le (by omega)
 
-/-- A transform of `q * P`, with `q > 0` on `(0,1)`, has at most `deg P` zeros. -/
+/-- A transform of `q * P`, with `q > 0` on `(0,1)` and `P` nonzero, has at most `deg P` zeros. -/
 lemma zeros_lap_le {q P : ℝ[X]} (hq : ∀ y ∈ Ioo (0:ℝ) 1, 0 < q.eval y) (hP : P ≠ 0) {K : ℕ}
     (h : HasZeros (lap (q * P)) univ K) : K ≤ P.natDegree := by
   classical
@@ -1547,7 +1551,8 @@ lemma indexOf_eq {Z : Finset EReal} (hZ : ∀ z ∈ Z, z ≤ (T:EReal)) :
   · rw [ite_eq_left h, ite_eq_right (not_not_intro h)]
   · rw [ite_eq_right h, ite_eq_left h]
 
-/-- A dual polynomial with all values zero on `Z` has at most `N - 1` zeros. -/
+/-- If a nonzero dual polynomial (without `D`) vanishes on a finite set `Z` in `[-inf, T]`, then
+`Z` has at most `N - 1` points. -/
 lemma card_zeros_le (h : ChebSystem T u D) {c : Fin N → ℝ} (hc : c ≠ 0) (Z : Finset EReal)
     (hZ : ∀ z ∈ Z, z ≤ (T:EReal)) (hz : ∀ z ∈ Z, comb u D c 0 z = 0) : Z.card + 1 ≤ N := by
   have key := h.zeros c 0 (Or.inl hc) (inner' T Z) (fun _ => 1)
@@ -1576,7 +1581,7 @@ lemma card_zeros_le (h : ChebSystem T u D) {c : Fin N → ℝ} (hc : c ≠ 0) (Z
   rw [Finset.sum_const, smul_eq_mul, mul_one, ite_eq_left rfl] at key
   omega
 
-/-- Values can be prescribed on any set of at most `N` points. -/
+/-- Values can be prescribed on any set of at most `N` points of `[-inf, T]`. -/
 lemma exists_interp (h : ChebSystem T u D) (Z : Finset EReal) (hZ : ∀ z ∈ Z, z ≤ (T:EReal))
     (hcard : Z.card ≤ N) (w : EReal → ℝ) : ∃ c : Fin N → ℝ, ∀ z ∈ Z, comb u D c 0 z = w z := by
   have hinf : Set.Infinite (Iic (T:EReal)) := by
@@ -2076,7 +2081,7 @@ lemma mem_cone_of_dfe (h : ChebSystem T u D) {μ : Measure EReal} (hμ : IsDFE T
     rfl
   exact ⟨r, hr0.le, _, hmem, by rw [← hpair, hsc]⟩
 
-/-- Every point of the cone comes from a DFE with finitely many atoms. -/
+/-- Every point of the cone comes from a DFE. -/
 lemma dfe_of_mem_cone {p : (Fin N → ℝ) × ℝ} (hp : p ∈ cone' T u D) :
     ∃ μ, IsDFE T μ ∧ moments u μ = p.1 ∧ ∫ S, D S ∂μ = p.2 := by
   obtain ⟨r, hr, q, hq, rfl⟩ := hp
@@ -2260,7 +2265,8 @@ lemma fiber_Icc (h : ChebSystem T u D) {v : Fin N → ℝ} (hv : v ∈ interior 
   have h2 : y2 ∈ Icc (sInf F) (sSup F) := hIcc ▸ hy2
   exact lt_of_le_of_lt h1.1 (lt_of_lt_of_le hgt h2.2)
 
-/-- A supporting functional at a boundary point of the cone gives a dual polynomial. -/
+/-- A supporting functional at a boundary point `(v, Y)` of the cone, where some `(v, y1)` is an
+interior point, gives a dual polynomial. -/
 lemma exists_dual {v : Fin N → ℝ} {y1 Y : ℝ}
     (hmem : (v, y1) ∈ interior (cone' T u D)) (hY : (v, Y) ∈ cone' T u D)
     (hbd : (v, Y) ∉ interior (cone' T u D)) :
@@ -2532,7 +2538,7 @@ lemma extremal_of_dual (h : ChebSystem T u D) {v : Fin N → ℝ} (hv : v ∈ in
       omega
 
 /-- The conclusion of the moment theorem for the data functions `u` and the objective `D` over
-`[-inf, T]`, for data with index `N`. -/
+`[-inf, T]`, for data in the interior of the moment cone: both extremal DFEs have index `N`. -/
 def MomentTheorem (T : ℝ) (u : Fin N → EReal → ℝ) (D : EReal → ℝ) : Prop :=
   (interior (momentCone u T)).Nonempty ∧ ∀ v ∈ interior (momentCone u T),
     ∃ Dmin Dmax : ℝ, ∃ Zmin Zmax : Finset EReal, Dmin < Dmax ∧
@@ -3077,8 +3083,10 @@ lemma Alt.cons {a : ℕ → ℝ} {Z : ℕ} {j : ℕ → ℕ} (h : Alt a Z j) {p 
   | zero => exact ⟨hp, hs⟩
   | succ i => exact h.2 i (by omega)
 
-/-- Descartes' rule of signs for exponential generating functions: a function with `Z` positive zeros
-(with multiplicity) has at least `Z` sign changes in its coefficient sequence. -/
+/-- Descartes' rule of signs for exponential generating functions: if the coefficients grow at most
+geometrically, are not all zero, and the function has `Z` positive zeros (with multiplicity), then
+the
+coefficient sequence has at least `Z` sign changes. -/
 lemma descartes (Z : ℕ) : ∀ a : ℕ → ℝ, Geom a → (∃ k, a k ≠ 0) → HasZeros (egf a) (Ioi 0) Z →
     ∃ j, Alt a Z j := by
   induction Z with
@@ -3330,7 +3338,7 @@ lemma card_le_natDegree_of_roots {P : ℝ[X]} (hP : P ≠ 0) (W : Finset ℝ)
 
 /-! ## 12. Theorem 4: the folded site frequency spectrum -/
 
-/-- Folded expected count: classes `i` and `n - i` pooled. -/
+/-- Folded expected count `g_i + g_(n-i)` (for `i = n - i` this is twice the middle class). -/
 noncomputable def hfold (n i : ℕ) (S : ℝ) : ℝ := g n i S + g n (n - i) S
 
 /-- The data functions of the folded spectrum: `1` and `h_i` for `1 <= i <= n / 2`. -/

@@ -610,7 +610,7 @@ lemma hasDerivAt_logdet (hA : (-A).PosDef) (d : ι → ℝ) {s : ℝ} (hk : ∀ 
   rw [mul_div_cancel_left₀ _ hdet.ne', hC, trace]
   exact Finset.sum_congr rfl fun i _ => by rw [diag_apply, mul_diagonal, mul_comm]
 
-/-- Second order bound for `-log det`, with the sharp constant `λ⁻² / 2`. -/
+/-- Second order bound for `-log det`, with the constant `λ⁻² / 2`. -/
 lemma logdet_descent (hA : (-A).PosDef) {lam : ℝ} (hlam : 0 < lam)
     (hq : ∀ x : ι → ℝ, lam * (x ⬝ᵥ x) ≤ x ⬝ᵥ ((-A) *ᵥ x))
     (hp : ∀ i, 0 ≤ p i) (hk : ∀ i, 0 ≤ k i) :

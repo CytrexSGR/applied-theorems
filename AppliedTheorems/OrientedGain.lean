@@ -1492,7 +1492,8 @@ lemma sum_zigLevel {l : ℕ} (hl : 1 ≤ l) (K : ℕ) (f : ℕ → ℝ) :
   rw [key, h2]
   ring
 
-/-- the resolvent of the zigzag with `2K` runs of `l` arcs, all weights `w`, damping `d`, `ω = 0` -/
+/-- the matrix `dI - W` of the zigzag with `2K` runs of `l` arcs, all weights `w`, damping `d`,
+`ω = 0`; its inverse is the resolvent -/
 noncomputable def zigMatrix (K l : ℕ) (d w : ℝ) :
     Matrix (Fin (2 * K * l + 1)) (Fin (2 * K * l + 1)) ℂ :=
   diagonal (fun _ => (d : ℂ)) - weights (zigArc K l) w
@@ -1888,7 +1889,7 @@ theorem beta_one_eq {Δ : ℕ} (hΔ : 1 ≤ Δ) {a : ℝ} (ha : 0 ≤ a) :
       nlinarith
     exact (abs_le_of_sq_le_sq' h2 (norm_nonneg _)).2
 
-/-- monotonicity really fails for large `Δ` and small `a` -/
+/-- monotonicity really fails: `Δ = 10`, `a = 1/20`, lengths `1` and `2` -/
 theorem beta_not_monotone : beta 10 (1 / 20) 2 < beta 10 (1 / 20) 1 := by
   have h1 : 5 / 4 ≤ beta 10 (1 / 20) 1 := by
     rw [beta_one_eq (by norm_num) (by norm_num)]
@@ -2312,7 +2313,8 @@ theorem oriented_path {n L : ℕ} (hL : 1 ≤ L) {A : Fin (n + 1) → Fin (n + 1
 
 open Filter Topology
 
-/-- `M_L → 1/(1-a)` and `β_{L,2} → 1/(1-a)` for `a < 1`, so the ratio tends to `1` -/
+/-- for `0 ≤ a < 1` the ratio `β_{L,2}/M_L` tends to `1` (in the proof both `M_L` and `β_{L,2}` tend
+to `1/(1-a)`) -/
 theorem ratio_tendsto_of_lt_one {a : ℝ} (ha : 0 ≤ a) (ha1 : a < 1) :
     Tendsto (fun L => beta 2 a L / chainGain a L) atTop (𝓝 1) := by
   have h1a : 0 < 1 - a := by linarith

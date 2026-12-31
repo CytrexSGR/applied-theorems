@@ -263,7 +263,8 @@ theorem origin_is_reached (ε : ℝ) (hε : 0 < ε) :
   rw [Nat.add_assoc, h (1+m), e, show 1 + m + k = (m + k) + 1 by omega,
     Function.iterate_succ_apply, one, Function.iterate_fixed z]
 
-/-- It cannot be approached slowly, however: an orbit that stays in `(0,1)` never converges to `0`. -/
+/-- It cannot be approached slowly, however: if `|u x - 4| ≤ 1` for all `x`, a controlled orbit
+that stays in `(0,1)` never converges to `0`. -/
 theorem origin_not_approached (u : ℝ → ℝ) (hu : ∀ x, |u x - 4| ≤ 1)
     (x : ℝ) (hx : ∀ n, (ctrl u)^[n] x ∈ Ioo (0:ℝ) 1) :
     ¬ Filter.Tendsto (fun n => (ctrl u)^[n] x) Filter.atTop (nhds 0) := by

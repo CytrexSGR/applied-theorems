@@ -677,7 +677,8 @@ lemma eventually_large (M : Model n) (he : ∀ j, 0 < M.e j) {eps : ℝ} (he0 : 
 
 /-! ### Main theorems -/
 
-/-- Exact optimality at high `beta`. There is a threshold `beta0`, independent of the coverage, such
+/-- Exact optimality at high `beta`, for `0 < e j`. There is a threshold `beta0`, independent of the
+coverage, such
 that for all `beta >= beta0` every allocation with `0 <= v <= N` has exactly one positive final size
 solution, and every `Separated` allocation `g` has a strictly smaller attack rate than every other
 allocation with the same coverage. Ties between exposure indices are allowed as long as they do not
@@ -713,7 +714,8 @@ lemma greedy_separated (M : Model n) (hmono : StrictMono M.e) (c : ℝ) :
   · exact hmono h
   · exact absurd (M.greedy_after h hj) hi.ne'
 
-/-- Conjecture 1 of Gavish and Katriel for strictly increasing exposure indices. There is a
+/-- Conjecture 1 of Gavish and Katriel for positive, strictly increasing exposure indices. There is
+a
 threshold `beta0` such that for all `beta >= beta0` and all coverages `c`: every feasible
 allocation has exactly one positive final size solution, the greedy allocation of formula (3) is
 feasible, and every other feasible allocation gives a strictly larger attack rate. -/
