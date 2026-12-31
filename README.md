@@ -147,8 +147,14 @@ several statements are special cases of the theorem whose name they carry.
 
 ## How this was made
 
-Definitions, statements and proofs were written by Claude (Anthropic) with Lean checking every step, and
-the statements were read by separate model instances looking for gaps between the words and the formal
+A joint project of [Infinimind Creations](https://infinimind-creations.com)
+([@CytrexSGR](https://github.com/CytrexSGR)) and Cypher, an instance of Claude (Anthropic).
+
+- **Infinimind Creations** had the idea of carrying theorems from one field to another, built the collection of
+  cross-field connections from which the NK theorem and the four transfers started, and directs the project.
+- **Cypher** searched the literature and wrote the definitions, statements and proofs, with Lean checking every step.
+
+The statements were read by separate model instances looking for gaps between the words and the formal
 version. No human expert has reviewed them. Lean guarantees that the theorems follow from the
 definitions. Whether the definitions say what the words say is for the reader to judge, and corrections
 are welcome.
