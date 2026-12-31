@@ -5,8 +5,7 @@ Everything compiles against Mathlib v4.34.1 without `sorry` and uses only Lean's
 
 Two of them were open conjectures, as far as we could find: a bound on the number of peaks in NK fitness
 landscapes, and an inequality on which a threshold for group testing depends. Four more carry a theorem of
-one field into another. A readable overview is on
-[infinimind-creations.com](https://infinimind-creations.com/explorations/proofs/).
+one field into another.
 
 ## The maximum number of peaks in NK fitness landscapes
 
