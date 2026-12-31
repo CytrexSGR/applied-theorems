@@ -3,12 +3,12 @@
 Lean 4 proofs of theorems from biology, control, information theory, economics, physics and learning.
 Everything compiles against Mathlib v4.34.1 without `sorry` and uses only Lean's three standard axioms.
 
-Five files settle conjectures that were open, as far as we could find. Proved: a bound on the number of peaks in NK
-fitness landscapes, an inequality on which a threshold for group testing depends, and the uniqueness of the equilibrium
-in a feedback-gain game. Refuted: a comparison for epidemic mitigation from an AI-written preprint. Both: conjectures on
-new links in stream networks, whose fourteen test cases hold while the general wording fails. One file answers part
-of an open problem on linear sketches, and nine carry a theorem of one field into another. A readable overview is on
-[infinimind-creations.com](https://infinimind-creations.com/explorations/proofs/).
+Thirteen files settle conjectures or questions that others had left open, as far as we could find. Most are small, parts of
+several were known, and each section says which. They concern evolution, epidemics, vaccination, group testing, games,
+stream networks, linkages, spare parts, chemical reaction networks, a traffic model and ring lattices. Some are proved,
+some refuted, and in some the claim holds only after its wording is corrected. One file answers part of an open problem on
+linear sketches, and nine carry a theorem of one field into another. A readable overview is on
+[infinimind-creations.com](https://infinimind-creations.com/cypher-research/).
 
 ## The maximum number of peaks in NK fitness landscapes
 
@@ -99,6 +99,112 @@ Limits: we worked from version 1. The published version (J. Math. Biol. 92, 47, 
 [doi:10.1007/s00285-026-02366-6](https://doi.org/10.1007/s00285-026-02366-6)) was not available to us in full, so its
 conjectures may be worded differently. For one-way links the biomass statements hold for small rates only, as in the
 paper.
+
+## One steady level for a disease that stays
+
+[`SeirsEndemicEquilibrium.lean`](AppliedTheorems/SeirsEndemicEquilibrium.lean)
+
+In a SEIRS epidemic model with births, vaccination, fading immunity and disease deaths, Avram, Adenane and Halanay ([arXiv:2205.03700](https://arxiv.org/abs/2205.03700), Section 5.2) conjectured that above the threshold `R0 > 1` there is exactly one endemic equilibrium, and that it is locally stable.
+
+> For recovery rate `γ > 0`, all other rates nonnegative, transmission rate positive and `R0 > 1`, there is exactly one endemic equilibrium. The linearisation there has only eigenvalues with negative real part, and solutions starting nearby approach it exponentially fast.
+
+Known before: the whole statement without vaccination and loss of immunity (Li, Graef, Wang and Karsai 1999), further ranges by Greenhalgh 1997 (as reported by others, not read here; uniqueness for `γr ≤ min(γe, γ)`) and, under conditions, Sun and Hsieh 2010. Lu and Lu 2018 claimed global stability; the source disputes one of their equations.
+
+Limits: stability is local, and existence of solutions for all times is not formalised. No claim of priority.
+
+## Who should get a leaky vaccine first
+
+[`LeakyVaccineAllocation.lean`](AppliedTheorems/LeakyVaccineAllocation.lean)
+
+A leaky vaccine lowers the risk of infection without removing it. Gavish and Katriel ([arXiv:2202.03909](https://arxiv.org/abs/2202.03909)) conjectured that for a very contagious disease the fewest people are infected if the least exposed groups are vaccinated first.
+
+> True if no two groups are equally exposed: at high transmission rates this is the only optimal plan, for any number of groups and any contacts, as long as every group has some. Distinct exposure is needed, and with ties the wording fails: in a two-group example, splitting the doses beats serving either group first.
+
+Known before: two evenly mixing groups (the authors), and any number of evenly mixing groups differing only in susceptibility ([Kisdi 2024](https://doi.org/10.1016/j.jtbi.2024.111899)).
+
+Limits: no explicit threshold. The link from the transmission rate to R0 and the underlying epidemic equations are not formalised. The literature search was limited.
+
+## Extra links and an epidemic threshold
+
+[`MetapopulationThreshold.lean`](AppliedTheorems/MetapopulationThreshold.lean)
+
+Das and Stolerman ([arXiv:2308.01998v1](https://arxiv.org/abs/2308.01998v1)) study commuting around a hub with a higher
+infection rate. They conjectured that four families of networks, with extra links between the other places, share one
+epidemic threshold.
+
+> If each of the other `M - 1` places sends the same share `x` of its residents to the hub, the links among them do not
+> change `R0`, and the conjectured threshold holds for every `M ≥ 3`.
+
+The open interval for `x` in the conjectures misses an end point where the outbreak can die out; we treat this as a
+wording slip. Two misprinted matrices are read with rows summing to 1 and one common share to the hub.
+
+Known before: fully connected networks (Stolerman, Coombs and Boatto 2015) and, in the paper itself, the star,
+star-triangle and star-background networks and some fixed sizes. The argument is elementary.
+
+Limits: equal populations; the step from `R0 < 1` to the differential equations is the paper's; the body of the journal
+version was not read.
+
+## Electric charges on a loop of rods
+
+[`CoulombPolygonLinkage.lean`](AppliedTheorems/CoulombPolygonLinkage.lean)
+
+Rigid rods form a closed flat loop with positive charges at the joints. Khimshiashvili, Panina, Siersma and Zolotov ([arXiv:1503.04463](https://arxiv.org/abs/1503.04463)) expected the Coulomb energy to have exactly one critical point among convex shapes, its global minimum, and proved this for five rods.
+
+> For every n ≥ 4, a strictly convex equilibrium has the lowest energy among all closed chains with the same rod lengths, and there is at most one up to isometry.
+
+Flat angles add no further equilibria, leaving aside straight-line shapes and colliding joints.
+
+Known before: four and five rods. For all n the result is a short corollary of Connelly's 1982 theorem on tensegrities, which is proved inside the file.
+
+Limits: existence of the equilibrium is not formalised. A limited search found nothing for six or more rods, and the journal version was not read in full.
+
+## Which part should get more spares
+
+[`ColdStandbySpares.lean`](AppliedTheorems/ColdStandbySpares.lean)
+
+A cold standby spare waits unused and takes over when its part fails. Zhang, Zhang and Fang ([arXiv:1808.02214v4](https://arxiv.org/abs/1808.02214v4)) proved rules for sharing spares in series and parallel systems, assuming a log-concave spare density, and asked whether that can be relaxed or removed.
+
+> It cannot be removed from the statements in the usual stochastic order (Theorems 4.1(ii) and 4.5(i)): two independent exponential components and three spares with a two-peaked lifetime break both. The increasing concave and convex versions (4.1(i), 4.5(ii)) hold without it.
+
+Known before: for independent components the two positive parts essentially follow from Misra, Misra and Dhariyal ([2011](https://doi.org/10.1239/jap/1300198135)), and Zhuang and Li (2015, abstract read) state them. If one component gets no spare, the source itself already covers all four.
+
+Limits: whether a weaker assumption suffices stays open. The literature search was not exhaustive, and we read the arXiv version only. Building the spare totals from one spare law is not done in Lean.
+
+## Counting arrow patterns in reaction networks
+
+[`BiArrowSteadyStates.lean`](AppliedTheorems/BiArrowSteadyStates.lean)
+
+Lin, Tang and Zhang ([arXiv:2108.09695](https://arxiv.org/abs/2108.09695)) study chemical reaction networks whose reactions all change the amounts along one direction. They asked: if such a network can have `N` positive steady states, must it have at least `N` bi-arrow diagrams, a certain count of patterns in pairs of reactions?
+
+> No. The network `X+Y+7Z → 2X+6Z`, `3X+Y+7Z → 2X+2Y+8Z`, `X+8Y → 9Y+Z` has, for fixed totals, at most four positive steady states, reaches four, and has only three bi-arrow diagrams. With two reactions of this kind, a finite number of steady states never exceeds the count.
+
+Known before: `N = 2` and `N = 3` (the source). Li, Rojas and Wang ([arXiv:math/0008069](https://arxiv.org/abs/math/0008069)) have a related example with non-integer exponents. The two-reaction bound is elementary and not claimed as new.
+
+Limits: nothing is claimed for single values `N ≥ 5`, stability is not formalised, and the journal version of the source was not available in full.
+
+## An entropy conjecture for a one-lane traffic model
+
+[`TasepMaximalCurrent.lean`](AppliedTheorems/TasepMaximalCurrent.lean)
+
+Particles hop one way along a row of `N` sites (the TASEP). Wood, Blythe and Evans ([arXiv:1708.00303](https://arxiv.org/abs/1708.00303)) conjectured that in the maximal current phase the Rényi entropy `H_λ` is `N log 2 - (1/2) log N + O(1)` for every order `λ ≥ 1`.
+
+> False as stated. At entry and exit rates 1, and for every finite `λ ≥ 4000`, the difference `H_λ - (N log 2 - (1/2) log N)` does not stay bounded as `N` grows.
+
+Known before: `λ = ∞` follows in one line from published facts (Wood, Blythe and Evans, [arXiv:1908.00942](https://arxiv.org/abs/1908.00942)), and the authors' derivation at `λ = 2` agrees with the conjecture. Published cone asymptotics imply failure for all `λ ≥ 3`, by a sketch not formalised here.
+
+Limits: the file proves nothing for `1 ≤ λ < 4000`, including the Shannon entropy.
+
+## The strongest wave on a ring network
+
+[`RingLatticeSpectrum.lean`](AppliedTheorems/RingLatticeSpectrum.lean)
+
+Place `N` nodes on a ring and link each to its `m` nearest neighbours on both sides. Which wave number has the largest Laplacian eigenvalue? Fabris (2023, [arXiv:2304.11602](https://arxiv.org/abs/2304.11602)) conjectured an upper limit.
+
+> For `N ≥ 4` and `1 ≤ m < ⌊N/2⌋`, the first index in `{2, ..., ⌊N/2⌋}` with the largest eigenvalue there is at most `⌈3N/(4m+2) - 1/2⌉`.
+
+Known before: the paper states the bound for `m = 1` and for `m = 2`, `N ≥ 6`, and it follows from the paper for `m = ⌊N/2⌋ - 1`. Gancio and Rubido (2022, [arXiv:2201.07633](https://arxiv.org/abs/2201.07633)) had asserted a two-sided version, which Fabris showed to be false.
+
+Limits: the eigenvalue sum for circulant graphs is taken as given, a later index can tie and exceed the bound, and the paper's second conjecture is not treated. We found no earlier general proof; our search was not exhaustive.
 
 ## Four theorems carried from one field to another
 

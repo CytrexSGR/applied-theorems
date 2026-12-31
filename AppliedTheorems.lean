@@ -1,5 +1,8 @@
 import AppliedTheorems.AttentionNesting
+import AppliedTheorems.BiArrowSteadyStates
 import AppliedTheorems.BodeEntropy
+import AppliedTheorems.ColdStandbySpares
+import AppliedTheorems.CoulombPolygonLinkage
 import AppliedTheorems.CrossLearning
 import AppliedTheorems.DecentralizedGainGame
 import AppliedTheorems.DelayEmbedding
@@ -8,9 +11,11 @@ import AppliedTheorems.HadwigerBoxes
 import AppliedTheorems.HardyObstruction
 import AppliedTheorems.HeavyTailWigner
 import AppliedTheorems.IsingConvexOrder
+import AppliedTheorems.LeakyVaccineAllocation
 import AppliedTheorems.LocalPivotalVariance
 import AppliedTheorems.LogisticControl
 import AppliedTheorems.LogSobolevDecay
+import AppliedTheorems.MetapopulationThreshold
 import AppliedTheorems.MitigationReversal
 import AppliedTheorems.NestedSuppliers
 import AppliedTheorems.NKLandscape
@@ -21,9 +26,12 @@ import AppliedTheorems.ParitySketchTruncation
 import AppliedTheorems.QuestionOrder
 import AppliedTheorems.QuickestDetection
 import AppliedTheorems.ReplicatorLotkaVolterra
+import AppliedTheorems.RingLatticeSpectrum
+import AppliedTheorems.SeirsEndemicEquilibrium
 import AppliedTheorems.SmallWorld
 import AppliedTheorems.SpectrumDivergenceBounds
 import AppliedTheorems.StaircaseLosslessRelease
 import AppliedTheorems.StreamNetworkEdges
+import AppliedTheorems.TasepMaximalCurrent
 import AppliedTheorems.TurboBeliefPropagation
 import AppliedTheorems.YieldPerRecruitUnimodal
