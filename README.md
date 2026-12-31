@@ -100,6 +100,26 @@ case with exchangeable failures and no capacities is a routine consequence of sh
 the resolvent norm in terms of the longest directed path, for networks without directed cycles in which every
 vertex is a source, a sink, or has at most one arc in and one arc out.
 
+## When is truncation the best linear sketch?
+
+[`ParitySketchTruncation.lean`](AppliedTheorems/ParitySketchTruncation.lean)
+
+Two observers hold correlated random bits and may send only `k` parity bits of `n` to tell two correlations
+`ρ0`, `ρ1` apart. Is it best to send the first `k` bits as they are? Cung, Girish and Telatar (2026,
+[arXiv:2611.03979](https://arxiv.org/abs/2611.03979)) proved that it is for correlations of opposite sign, and
+posed as an open problem to identify all pairs for which it is.
+
+> Let `p = (1 - ρ) / 2` and `q = 1 - p`, with `0 < p0 < p1 ≤ 1/2`. For `k ≤ 4` and every `n > k`, and for every `k`
+> when `n = k + 1`, truncation is at least as informative as every `k`-bit linear sketch if and only if
+> `(q0^(k+1) + p0^(k+1)) / q0^k ≤ (q1^(k+1) + p1^(k+1)) / q1^k`.
+
+Other pairs of the same sign reduce to this case by symmetry. The condition is necessary for all `k < n`, and where it
+fails no linear sketch is optimal. The boundaries for `(k, n) = (1, 2)` and `(2, 3)` were known
+([arXiv:2601.10526](https://arxiv.org/abs/2601.10526)); we did not find the general formula in the literature.
+
+Limits: this answers the question only in part. For `k ≥ 5` and `n ≥ k + 2` it is open whether the condition is also
+sufficient. The file treats sketches of the noise vector; the opposite-sign case is not formalised.
+
 ## The other files
 
 Known mathematics, or small observations about it. For the ones marked (*) we searched and found no

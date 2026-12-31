@@ -13,6 +13,7 @@ import AppliedTheorems.NKLandscape
 import AppliedTheorems.NormsIndependent
 import AppliedTheorems.OrderEffects
 import AppliedTheorems.OrientedGain
+import AppliedTheorems.ParitySketchTruncation
 import AppliedTheorems.QuestionOrder
 import AppliedTheorems.QuickestDetection
 import AppliedTheorems.ReplicatorLotkaVolterra
