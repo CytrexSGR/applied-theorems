@@ -3,9 +3,10 @@
 Lean 4 proofs of theorems from biology, control, information theory, economics, physics and learning.
 Everything compiles against Mathlib v4.34.1 without `sorry` and uses only Lean's three standard axioms.
 
-Two of them were open conjectures, as far as we could find: a bound on the number of peaks in NK fitness
-landscapes, and an inequality on which a threshold for group testing depends. Four more carry a theorem of
-one field into another.
+Four files settle conjectures that were open, as far as we could find. Proved: a bound on the number of peaks in NK
+fitness landscapes, an inequality on which a threshold for group testing depends, and the uniqueness of the equilibrium
+in a feedback-gain game. Refuted: a comparison for epidemic mitigation from an AI-written preprint. One file answers part
+of an open problem on linear sketches, and nine carry a theorem of one field into another.
 
 ## The maximum number of peaks in NK fitness landscapes
 
@@ -113,12 +114,41 @@ posed as an open problem to identify all pairs for which it is.
 > when `n = k + 1`, truncation is at least as informative as every `k`-bit linear sketch if and only if
 > `(q0^(k+1) + p0^(k+1)) / q0^k ≤ (q1^(k+1) + p1^(k+1)) / q1^k`.
 
-Other pairs of the same sign reduce to this case by symmetry. The condition is necessary for all `k < n`, and where it
+Other pairs of the same sign with `|ρ| < 1` reduce to this case by symmetry. The condition is necessary for all `k < n`, and where it
 fails no linear sketch is optimal. The boundaries for `(k, n) = (1, 2)` and `(2, 3)` were known
 ([arXiv:2601.10526](https://arxiv.org/abs/2601.10526)); we did not find the general formula in the literature.
 
 Limits: this answers the question only in part. For `k ≥ 5` and `n ≥ k + 2` it is open whether the condition is also
-sufficient. The file treats sketches of the noise vector; the opposite-sign case is not formalised.
+sufficient. The file treats sketches of the noise vector; that this is equivalent to the
+two-observer problem (Proposition 1 of the paper) and the opposite-sign case are not formalised.
+
+## Two conjectures about games and epidemics
+
+**[`DecentralizedGainGame.lean`](AppliedTheorems/DecentralizedGainGame.lean): proved.** Players in a network each tune
+one feedback gain. Jiang, Cui, Zhang and Cortés (2023, [arXiv:2305.09002](https://arxiv.org/abs/2305.09002))
+conjectured that the game has only one Nash equilibrium if the coupling matrix is symmetric and strictly diagonally
+dominant with negative diagonal. It does, even for every symmetric negative definite matrix: the logarithms of the
+costs have a common potential, and its first-order conditions have only one solution. The file also shows that the
+condition they observed numerically (Rosen's, with equal weights) can fail for large control weights, and that their
+update rule with step size one can cycle, while a damped rule converges.
+
+**[`MitigationReversal.lean`](AppliedTheorems/MitigationReversal.lean): refuted.** An AI-written preprint (rStation
+math_173, Conjecture 6.3) conjectured that with reciprocal contacts uniform mitigation lowers the attack rate of a
+structured population by at least as large a fraction as in the homogeneous SIR model. Three groups are enough for a
+counterexample. The effect in it is tiny and appears just above the outbreak threshold, so it says nothing about real
+epidemics.
+
+## Five more transfers
+
+Parts of all five were known; each file says which.
+
+| File | From, to | Statement |
+|---|---|---|
+| [`IsingConvexOrder`](AppliedTheorems/IsingConvexOrder.lean) | statistical physics, concentration | In a ferromagnetic Ising model on any finite graph and in any field, every function with bounded differences fluctuates at most like the matching linear one (comparing two independent copies in convex order). The zero-field correlations give an explicit tail bound. |
+| [`SpectrumDivergenceBounds`](AppliedTheorems/SpectrumDivergenceBounds.lean) | moment theory, population genetics | Standard model, exact expected values, known mutation rate, selection coefficients bounded above: for data in the interior of the moment cone, the site frequency spectrum does not determine the distribution of fitness effects, but it confines the expected divergence to an interval whose ends are each attained by exactly one distribution. |
+| [`LocalPivotalVariance`](AppliedTheorems/LocalPivotalVariance.lean) | negative dependence, survey sampling | The local pivotal method can have a larger variance than sampling with replacement: up to a factor 2, never more, and 2 is sharp when the dimension may grow. |
+| [`YieldPerRecruitUnimodal`](AppliedTheorems/YieldPerRecruitUnimodal.lean) | total positivity, fisheries | In continuous age, if the biomass of an unfished cohort is bounded and rises once and then falls, yield per recruit has at most one peak for every selectivity curve. For continuous biomass there is a converse. |
+| [`StaircaseLosslessRelease`](AppliedTheorems/StaircaseLosslessRelease.lean) | comparison of experiments, differential privacy | For a real-valued query and the noise that is optimal for the absolute error under pure differential privacy: for all but countably many pairs of privacy levels, a coarse and a fine answer cannot be released together at the privacy cost of the fine one, however they are coupled. |
 
 ## The other files
 

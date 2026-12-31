@@ -33,7 +33,7 @@ for `p0 < p1 <= 1/2` and `q = 1 - p`, is
   reads `k` coordinates through an invertible map. Hence some linear sketch is optimal exactly
   when truncation is (`optimalExists_iff_same_side`), and if `Cond k` fails with `k < n` there
   is no optimal sketch at all (`not_exists_optimal_of_not_cond`).
-* The region shrinks as `k` grows (`eventually_not_truncationOptimal`): for fixed
+* Every fixed pair fails for large `k` (`eventually_not_truncationOptimal`): for fixed
   `0 < p0 < p1 < 1/2`, truncation is not optimal for any large `k` and any `n > k`.
 * `n = k` is trivial (`truncationOptimal_self_length`).
 
