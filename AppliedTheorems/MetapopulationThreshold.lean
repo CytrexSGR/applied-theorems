@@ -42,8 +42,8 @@ half width of formula (7).
 * `threshold_low`: if `0 < z <= 1/R` then `R0 < 1` for every admissible `x`.
 * `threshold_high`: if `z > zc` then `R0 > 1` for every admissible `x`.
 * `R0_isEigenvalue`: for every `z > 0`, `R0` is a real eigenvalue of the next generation matrix.
-The paper's restriction to odd `M` is not needed. `R0` does not depend on the links between
-outer nodes.
+* `R0_eq_of_isFlux`: for every `z > 0`, `R0` does not depend on the links between outer nodes.
+The paper's restriction to odd `M` is not needed.
 
 Further statements: `isFlux_star` (the star network satisfies `IsFlux` when `0 <= x <= 1` and
 `n x <= 1`) and `star_example` (one star network that meets the hypotheses of
@@ -302,12 +302,17 @@ lemma smul_lift (n : ℕ) (r p q : ℝ) : r • lift n p q = lift n (r * p) (r *
 def f (n : ℕ) (x R z : ℝ) : ℝ :=
   (n + 1) - R * n - R * z - (1 - (n + 1) * x) ^ 2 * (R * (1 + n * z - (n + 1) * R * z))
 
-/-- Main reduction: `R0` is the top root of an explicit 2 by 2 matrix. -/
+/-- Main reduction: `R0` is the top root of an explicit 2 by 2 matrix, its position relative to 1
+is decided by the sign of `f`, and it is a real eigenvalue. -/
 lemma reduction {n : ℕ} (hn : 2 ≤ n) {x : ℝ} {Phi} (h : IsFlux n x Phi) (hx : 0 < x)
     (hx' : x ≤ 1 / n) {b0 g z : ℝ} (hb : 0 < b0) (hg : 0 < g) (hz : 0 < z) (hR : b0 / g < 1) :
     (R0 (ngm Phi (beta n b0 z) g) < 1 ↔ 0 < f n x (b0 / g) z) ∧
     (1 < R0 (ngm Phi (beta n b0 z) g) ↔ f n x (b0 / g) z < 0) ∧
-    R0 (ngm Phi (beta n b0 z) g) ∈ spectrum ℝ (ngm Phi (beta n b0 z) g) := by
+    R0 (ngm Phi (beta n b0 z) g) ∈ spectrum ℝ (ngm Phi (beta n b0 z) g) ∧
+    R0 (ngm Phi (beta n b0 z) g) = top ((b0 / g) * ((1 - x) ^ 2 + n * x ^ 2))
+      ((b0 / g) * ((1 - x) * x + x * (1 - n * x)))
+      ((b0 / g) * z * (n * x * (1 - x) + (1 - n * x) * (n * x)))
+      ((b0 / g) * z * (n * x * x + (1 - n * x) ^ 2)) := by
   set R := b0 / g with hRdef
   have hRpos : 0 < R := div_pos hb hg
   have hn' : (2 : ℝ) ≤ n := by exact_mod_cast hn
@@ -376,7 +381,7 @@ lemma reduction {n : ℕ} (hn : 2 ≤ n) {x : ℝ} {Phi} (h : IsFlux n x Phi) (h
   have hM : (0 : ℝ) < n + 1 := by positivity
   obtain ⟨c1, c2⟩ := top_cmp a b c d hbc ha1
   rw [hR0]
-  refine ⟨?_, ?_, hspec⟩
+  refine ⟨?_, ?_, hspec, rfl⟩
   · rw [← hdet, hl, c1, mul_pos_iff_of_pos_left hM]
   · rw [← hdet, hl, c2]
     constructor
@@ -397,7 +402,15 @@ noncomputable def phi (n : ℕ) (R z : ℝ) : ℝ :=
 theorem R0_isEigenvalue {n : ℕ} (hn : 2 ≤ n) {x : ℝ} {Phi} (h : IsFlux n x Phi) (hx : 0 < x)
     (hx' : x ≤ 1 / n) {b0 g z : ℝ} (hb : 0 < b0) (hg : 0 < g) (hz : 0 < z) (hR : b0 / g < 1) :
     R0 (ngm Phi (beta n b0 z) g) ∈ spectrum ℝ (ngm Phi (beta n b0 z) g) :=
-  (reduction hn h hx hx' hb hg hz hR).2.2
+  (reduction hn h hx hx' hb hg hz hR).2.2.1
+
+/-- `R0` does not depend on the links between outer nodes: two flux matrices with the same hub
+flux `x` give the same `R0`. -/
+theorem R0_eq_of_isFlux {n : ℕ} (hn : 2 ≤ n) {x : ℝ} {Phi Psi} (h : IsFlux n x Phi)
+    (h' : IsFlux n x Psi) (hx : 0 < x) (hx' : x ≤ 1 / n) {b0 g z : ℝ} (hb : 0 < b0) (hg : 0 < g)
+    (hz : 0 < z) (hR : b0 / g < 1) :
+    R0 (ngm Phi (beta n b0 z) g) = R0 (ngm Psi (beta n b0 z) g) :=
+  (reduction hn h hx hx' hb hg hz hR).2.2.2.trans (reduction hn h' hx hx' hb hg hz hR).2.2.2.symm
 
 theorem threshold_middle {n : ℕ} (hn : 2 ≤ n) {x : ℝ} {Phi} (h : IsFlux n x Phi) (hx : 0 < x)
     (hx' : x ≤ 1 / n) {b0 g z : ℝ} (hb : 0 < b0) (hg : 0 < g) (hR : b0 / g < 1)

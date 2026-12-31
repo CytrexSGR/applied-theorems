@@ -21,7 +21,7 @@ that range with the largest eigenvalue. The conjecture says `j⋆ ≤ J = ⌈3N/
 In all statements `N ≥ 4` and `1 ≤ m ≤ N/2 - 1`, unless said otherwise.
 * `fabris_conjecture_1`: a principal minimiser exists, and every `j` that is a principal minimiser
   satisfies `j ≤ J`. This is Conjecture 1.
-* `isPrincipalMin_unique`: there is only one principal minimiser (no hypotheses on `N`, `m`).
+* `isPrincipalMin_unique`: there is at most one principal minimiser (no hypotheses on `N`, `m`).
 * `bound_mem`: `J` lies in `{2, ..., N/2}`.
 * `value_at_bound_le`: for `J < j ≤ N/2`, the kernel at `J` is at most its value at `j`.
 * `eigenvalue_at_bound_ge`: for `J < j ≤ N/2`, the eigenvalue sum at `j` is at most the one at `J`.
@@ -48,9 +48,10 @@ Nothing new. The last theorem above only shows why the word "principal" in the c
 ## Proof idea
 Put `a = 2m+1`, `t = π/N`. Then `2 D m (2 t j) = sin (a t j) / sin (t j)`. At `j = J` the angle
 `a t J` is `3π/2 + d` with `|d| ≤ a t / 2`, so the value there is `-cos d / sin (t J)`. A larger `j`
-with `-sin (a t j) ≤ cos d` cannot go lower. This settles `a t j < 2π`. For the rest, `a ≥ 7`, and
-three ranges remain: `2a ≤ N`, `N/2 < a < 3N/5`, and `a ≥ 3N/5`. In the last one `J = 2`, and one
-passes to `k = N - a` and the ratio `sin (k t j) / sin (t j)`.
+with `-sin (a t j) ≤ cos d` cannot go lower. This settles `a t j < 2π`, and also
+`2π ≤ a t j ≤ 3π`, used for `a < 3N/5`. Three ranges remain: `2a ≤ N` and `N/2 < a < 3N/5`, both
+with `a t j > 3π` and hence `a ≥ 7`, and `a ≥ 3N/5`. In the last one `J = 2`, and one passes to
+`k = N - a` and the ratio `sin (k t j) / sin (t j)`.
 
 ## Known before
 Parts of the statement were known.
@@ -108,7 +109,8 @@ lemma sum_cos_mul (m : ℕ) (x : ℝ) :
     have h2 : ((m : ℝ) + 1 / 2) * x = ((m + 1 : ℕ) : ℝ) * x - x / 2 := by push_cast; ring
     rw [h1, h2, sin_add, sin_sub]; ring
 
-/-- The eigenvalue `∑_{k=1}^m (2 - 2 cos (k x))` of the ring lattice equals `1 + 2 (m - D m x)`. -/
+/-- The eigenvalue `∑_{k=1}^m (2 - 2 cos (k x))` of the ring lattice equals `1 + 2 (m - D m x)`
+when `sin (x/2) ≠ 0`. -/
 theorem laplacian_eigenvalue (m : ℕ) (x : ℝ) (hx : sin (x / 2) ≠ 0) :
     ∑ k ∈ Finset.Icc 1 m, (2 - 2 * cos (k * x)) = 1 + 2 * (m - D m x) := by
   have h := sum_cos_mul m x

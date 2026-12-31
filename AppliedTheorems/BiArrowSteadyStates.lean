@@ -55,8 +55,8 @@ Here `G0` is the network `R1: X+Y+7Z -> 2X+6Z`, `R2: 3X+Y+7Z -> 2X+2Y+8Z`,
 * `one_reaction`: every network with one reaction has `capPos G = 0`.
 
 So among networks with a one-dimensional stoichiometric subspace, three is the smallest number of
-reactions for a counterexample. The last three statements are elementary applications of Rolle's
-theorem and are not presented as new.
+reactions for a counterexample. The last three statements are elementary (the two on two
+reactions use Rolle's theorem) and are not presented as new.
 
 ## What is refuted
 * `question_is_false`: it is not true that for all `s`, `m`, all networks `G`, all `lam` and all
