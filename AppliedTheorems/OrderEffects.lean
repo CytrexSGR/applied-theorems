@@ -65,6 +65,8 @@ have any rank.
   projections have higher rank).
 * C. Budroni, T. Moroder, M. Kleinmann, O. Gühne, Bounding temporal quantum correlations,
   Physical Review Letters 111 (2013) 020403 (moment matrices for sequential measurements).
+* A. Khrennikov's work on interference of probabilities (necessity: interference coefficients of
+  absolute value at most one), and S. Wu, arXiv:2611.24604 (the bound `1 / 2` on order effects).
 -/
 
 namespace AppliedTheorems.OrderEffects

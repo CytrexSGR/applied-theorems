@@ -15,7 +15,7 @@ one field into another. A readable overview is on
 The NK model (Kauffman and Levin) builds a random fitness landscape on `N` genes from contributions that
 each depend on `K+1` genes. How many local peaks can such a landscape have on average? The theorem:
 
-> For every choice of which genes interact, and every law of the contributions, the expected number of
+> For every choice of which genes interact, and every law of the independent contributions, the expected number of
 > strict local maxima is at most `2^N (K+2)^(-N/(K+1))`. If `K+1` divides `N`, disjoint blocks of `K+1`
 > genes attain this for every atomless law.
 
@@ -34,7 +34,7 @@ This was a conjecture. As far as we could find, it had not been proved before:
   `k = K+1` that formula is the bound above.
 
 For adjacent neighbourhoods Limic and Pemantle (2004, [arXiv:math/0308282](https://arxiv.org/abs/math/0308282))
-had already proved the leading order for large `K`. If you know an earlier proof of the general bound, please
+had already proved an upper bound with the same leading order for large `K`. If you know an earlier proof of the general bound, please
 open an issue.
 
 The proof is short. Condition on the contributions at a fixed string. The events "this mutation lowers
@@ -72,14 +72,17 @@ know one, please open an issue.
 
 ## Four theorems carried from one field to another
 
-We found none of these four in the literature, but parts of each were known, as stated. Corrections are welcome.
+We found none of these four in the literature. Where we know that a part was known, it is stated. Corrections are
+welcome.
 
 **[`OrderEffects.lean`](AppliedTheorems/OrderEffects.lean): quantum information to survey research.** Two yes/no
 questions are asked in both orders. The projective quantum model of Wang and Busemeyer (2013) can produce the
 two tables of answers if and only if the QQ equality and four quadratic inequalities hold. Four dimensions are
 always enough, three are not. The inequalities say that both interference coefficients of each question have
 absolute value at most 1. That this is necessary was known in quantum foundations (Khrennikov's work on
-interference of probabilities). The new part is that, with the QQ equality, it is sufficient. Boyer-Kassem,
+interference of probabilities), and the bound 1/2 on order effects in the file is contained in Wu
+([arXiv:2611.24604](https://arxiv.org/abs/2611.24604)). The new part is that the inequalities, with the QQ
+equality, are sufficient. Boyer-Kassem,
 Duchêne and Guerci (2016, [arXiv:1501.04901](https://arxiv.org/abs/1501.04901)) had asked for general tests of
 such models with degenerate measurements.
 
@@ -92,11 +95,11 @@ Equitz and Cover (1991). That consideration sets need not be nested was known (C
 **[`NestedSuppliers.lean`](AppliedTheorems/NestedSuppliers.lean): extremal combinatorics to supply networks.** Among
 all networks with the same number of suppliers per buyer, the nested one serves the least demand on average, for
 every concave increasing payoff, if popular suppliers are never more likely to be the stronger ones. The unit
-case without capacities is a routine consequence of shifting.
+case with exchangeable failures and no capacities is a routine consequence of shifting.
 
 **[`OrientedGain.lean`](AppliedTheorems/OrientedGain.lean): matrix analysis to directed networks.** A sharp bound on
-the resolvent norm in terms of the longest directed path, for networks in which every vertex is a source, a sink,
-or has at most one arc in and one arc out.
+the resolvent norm in terms of the longest directed path, for networks without directed cycles in which every
+vertex is a source, a sink, or has at most one arc in and one arc out.
 
 ## The other files
 
@@ -120,7 +123,7 @@ earlier Lean version. Tell us if there is one.
 | `SmallWorld` (*) | Kleinberg's small-world grid: greedy routing is fast only for exponent 2 |
 | `TurboBeliefPropagation` (*) | The turbo decoder is belief propagation, message by message |
 
-Each file starts with what exactly is proved and what is not. Please read that part before citing a file:
+Each file starts with what is proved, most also with what is not. Please read that part before citing a file:
 several statements are special cases of the theorem whose name they carry.
 
 ## How this was made
