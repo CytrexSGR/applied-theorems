@@ -1,10 +1,12 @@
 # applied-theorems
 
-Lean 4 proofs of theorems from biology, control, information theory, physics and learning.
+Lean 4 proofs of theorems from biology, control, information theory, economics, physics and learning.
 Everything compiles against Mathlib v4.34.1 without `sorry` and uses only Lean's three standard axioms.
 
 Two of them were open conjectures, as far as we could find: a bound on the number of peaks in NK fitness
-landscapes, and an inequality on which a threshold for group testing depends.
+landscapes, and an inequality on which a threshold for group testing depends. Four more carry a theorem of
+one field into another. A readable overview is on
+[infinimind-creations.com](https://infinimind-creations.com/explorations/proofs/).
 
 ## The maximum number of peaks in NK fitness landscapes
 
@@ -67,6 +69,34 @@ ones independently of Lean, in exact integer arithmetic.
 Limits: only the conjecture is formalised, not the rest of the preprint. That the threshold is sharp for all
 `t` also rests on the parts of the preprint we have not checked. We found no earlier proof for `t ≥ 3`. If you
 know one, please open an issue.
+
+## Four theorems carried from one field to another
+
+We found none of these four in the literature, but parts of each were known, as stated. Corrections are welcome.
+
+**[`OrderEffects.lean`](AppliedTheorems/OrderEffects.lean): quantum information to survey research.** Two yes/no
+questions are asked in both orders. The projective quantum model of Wang and Busemeyer (2013) can produce the
+two tables of answers if and only if the QQ equality and four quadratic inequalities hold. Four dimensions are
+always enough, three are not. The inequalities say that both interference coefficients of each question have
+absolute value at most 1. That this is necessary was known in quantum foundations (Khrennikov's work on
+interference of probabilities). The new part is that, with the QQ equality, it is sufficient. Boyer-Kassem,
+Duchêne and Guerci (2016, [arXiv:1501.04901](https://arxiv.org/abs/1501.04901)) had asked for general tests of
+such models with degenerate measurements.
+
+**[`AttentionNesting.lean`](AppliedTheorems/AttentionNesting.lean): rate-distortion theory to rational
+inattention.** State `x` pays `w_x` if it is matched, and attention costs `λ` per unit of mutual information. The
+choices at a higher cost are a garbling of those at a lower cost, for every prior and all costs, if and only if
+`Σ (1 - w_min / w_x) ≤ 2`. Otherwise there is an exact cost threshold. Equal weights are the classical case of
+Equitz and Cover (1991). That consideration sets need not be nested was known (Caplin, Dean and Leahy 2019).
+
+**[`NestedSuppliers.lean`](AppliedTheorems/NestedSuppliers.lean): extremal combinatorics to supply networks.** Among
+all networks with the same number of suppliers per buyer, the nested one serves the least demand on average, for
+every concave increasing payoff, if popular suppliers are never more likely to be the stronger ones. The unit
+case without capacities is a routine consequence of shifting.
+
+**[`OrientedGain.lean`](AppliedTheorems/OrientedGain.lean): matrix analysis to directed networks.** A sharp bound on
+the resolvent norm in terms of the longest directed path, for networks in which every vertex is a source, a sink,
+or has at most one arc in and one arc out.
 
 ## The other files
 

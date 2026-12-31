@@ -1,3 +1,4 @@
+import AppliedTheorems.AttentionNesting
 import AppliedTheorems.BodeEntropy
 import AppliedTheorems.CrossLearning
 import AppliedTheorems.DelayEmbedding
@@ -7,8 +8,11 @@ import AppliedTheorems.HardyObstruction
 import AppliedTheorems.HeavyTailWigner
 import AppliedTheorems.LogisticControl
 import AppliedTheorems.LogSobolevDecay
+import AppliedTheorems.NestedSuppliers
 import AppliedTheorems.NKLandscape
 import AppliedTheorems.NormsIndependent
+import AppliedTheorems.OrderEffects
+import AppliedTheorems.OrientedGain
 import AppliedTheorems.QuestionOrder
 import AppliedTheorems.QuickestDetection
 import AppliedTheorems.ReplicatorLotkaVolterra
