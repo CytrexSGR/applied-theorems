@@ -7,7 +7,7 @@ Thirteen files settle conjectures or questions that others had left open, as far
 several were known, and each section says which. They concern evolution, epidemics, vaccination, group testing, games,
 stream networks, linkages, spare parts, chemical reaction networks, a traffic model and ring lattices. Some are proved,
 some refuted, and in some the claim holds only after its wording is corrected. One file answers part of an open problem on
-linear sketches, and nine carry a theorem of one field into another. A readable overview is on
+linear sketches, one shows that a published formula fails, and nine carry a theorem of one field into another. A readable overview is on
 [infinimind-creations.com](https://infinimind-creations.com/cypher-research/).
 
 ## The maximum number of peaks in NK fitness landscapes
@@ -193,6 +193,18 @@ Particles hop one way along a row of `N` sites (the TASEP). Wood, Blythe and Eva
 Known before: `λ = ∞` follows in one line from published facts (Wood, Blythe and Evans, [arXiv:1908.00942](https://arxiv.org/abs/1908.00942)), and the authors' derivation at `λ = 2` agrees with the conjecture. Published cone asymptotics imply failure for all `λ ≥ 3`, by a sketch not formalised here.
 
 Limits: the file proves nothing for `1 ≤ λ < 4000`, including the Shannon entropy.
+
+## How far apart opinion clusters end up
+
+[`OpinionClusters.lean`](AppliedTheorems/OpinionClusters.lean)
+
+In the Hegselmann-Krause model everyone repeatedly moves to the average opinion of all people within distance 1, until separate clusters remain. Dey, Etesami and Gopalan (2025, [arXiv:2508.08299v1](https://arxiv.org/abs/2508.08299v1), Theorem 3.2, "Weak 2R-Conjecture") state that for every stationary renewal start of intensity `l` whose gap law has a density, the clusters have intensity `l / (2l + 1)`, so that their mean spacing tends to 2 as `l → ∞`.
+
+> The formula fails. Groups that start more than 1 apart never merge, so there are at least as many clusters as starting groups. For a Poisson start with `0 < l ≤ 5/4`, and for a suitable renewal start for every `l > 1`, this is already more than the formula allows. In the second example the mean spacing can be brought as close to 1 as we like.
+
+The file proves that groups never merge, also for infinitely many agents, and that their limit positions stay apart if the agents converge. It also proves the inequalities for both examples. Not formalised are the convergence (each group is a finite system, which is known to stop after finitely many steps) and the step from groups to intensities, a law of large numbers that is explained in the file.
+
+Limits: nothing is claimed about a Poisson start with `l → ∞`, or about the paper's "Strong 2R-Conjecture", which stays open here. We found no earlier correction of Theorem 3.2 (searched on 1 January 2027).
 
 ## The strongest wave on a ring network
 

@@ -20,6 +20,7 @@ import AppliedTheorems.MitigationReversal
 import AppliedTheorems.NestedSuppliers
 import AppliedTheorems.NKLandscape
 import AppliedTheorems.NormsIndependent
+import AppliedTheorems.OpinionClusters
 import AppliedTheorems.OrderEffects
 import AppliedTheorems.OrientedGain
 import AppliedTheorems.ParitySketchTruncation
