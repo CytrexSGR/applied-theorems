@@ -7,7 +7,7 @@ Thirteen files settle conjectures or questions that others had left open, as far
 several were known, and each section says which. They concern evolution, epidemics, vaccination, group testing, games,
 stream networks, linkages, spare parts, chemical reaction networks, a traffic model and ring lattices. Some are proved,
 some refuted, and in some the claim holds only after its wording is corrected. One file answers part of an open problem on
-linear sketches, one shows that a published formula fails, and nine carry a theorem of one field into another. A readable overview is on
+linear sketches, one shows that a published formula fails, one proves the main steps of a refutation of a voting conjecture that rests on a recent preprint, and nine carry a theorem of one field into another. A readable overview is on
 [infinimind-creations.com](https://infinimind-creations.com/cypher-research/).
 
 ## The maximum number of peaks in NK fitness landscapes
@@ -193,6 +193,20 @@ Particles hop one way along a row of `N` sites (the TASEP). Wood, Blythe and Eva
 Known before: `λ = ∞` follows in one line from published facts (Wood, Blythe and Evans, [arXiv:1908.00942](https://arxiv.org/abs/1908.00942)), and the authors' derivation at `λ = 2` agrees with the conjecture. Published cone asymptotics imply failure for all `λ ≥ 3`, by a sketch not formalised here.
 
 Limits: the file proves nothing for `1 ≤ λ < 4000`, including the Shannon entropy.
+
+## Borda count is not the most stable voting rule for very many candidates
+
+[`BordaStability.lean`](AppliedTheorems/BordaStability.lean)
+
+Voters rank `K` candidates at random, and some ballots are then corrupted at random. Which fair voting rule most often returns the same winner? Heilman (2022, [arXiv:2209.11183v1](https://arxiv.org/abs/2209.11183v1), Conjecture 4.3) conjectured that it is Borda count, among all rules that give every candidate the same chance, give no single voter much influence and never elect a Condorcet loser, a candidate who loses every head-to-head comparison.
+
+> The conjecture fails for every correlation `0 < ρ < 1` once `K` is large enough, provided that Theorem 1.1 and Lemma 2.1 of Lu's preprint are correct.
+
+Lu (December 2026, [arXiv:2612.31389v1](https://arxiv.org/abs/2612.31389v1), a preprint, Theorem 1.1) refuted the related conjecture for plurality voting. His rule reserves one candidate, who wins when the best score of all others is low. That rule can elect a Condorcet loser, so it does not settle the Borda question by itself. Heilman showed that the plurality conjecture would imply his, so refuting the former does not refute the latter. Our step is a repair: a chosen Condorcet loser is replaced by the Borda winner. The gain in Lu's theorem is `K^(-2/(1+ρ))` up to smaller factors, the repair costs at most about `K^(-2)`, so the gain survives.
+
+The file proves separate parts: the repair never elects a Condorcet loser; in an abstract model, the threshold can be chosen so that the reserved candidate keeps its chance, at a cost bounded by the two Condorcet-loser probabilities; the normal probabilities that model these are at most about `K^(-2)`; and a final comparison that assumes Lu's two estimates and this cost bound. Not formalised are the conjecture itself, the passage from ballots to normal variables, the balance among the other candidates, the rule for finitely many voters with its influences, and the joining of these parts. The file explains these steps.
+
+Limits: this concerns very many candidates only. In a numerical calculation for `ρ = 1/2`, not a proof, Lu's gain becomes positive only near `K = 10^30`. Nothing is claimed for small `K`. We found no earlier statement of this consequence (searched on 1 January 2027).
 
 ## How far apart opinion clusters end up
 
